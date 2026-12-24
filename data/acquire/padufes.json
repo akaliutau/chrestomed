@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "chehablab/PAD-UFES-20",
+  "key": "padufes",
+  "mode": "auto",
+  "name": "PAD-UFES-20 (smartphone images of skin lesions)",
+  "revision": "db6a195e84dfbb7b8c9d7506882e42946bbcaa7d",
+  "terms": "CC BY 4.0"
+}

@@ -1,0 +1,12 @@
+{
+  "host": "huggingface",
+  "id": "mehmetkeremturkcan/SAM3-Joint-Surgical-Dataset",
+  "key": "cis_tool",
+  "mode": "auto",
+  "name": "CholecInstanceSeg (instrument instance masks on laparoscopy frames), human-annotated stream of the SAM3-Joint-Surgical-Dataset compilation",
+  "revision": "9accd3ac77fb335207ee109a999f54b6e1acbbc0",
+  "steps": [
+    "With --remote only the needed byte windows are read (about 80 MB of frames and annotations). Without it eight shards of about 1 GB each and the 153 MB annotation file are downloaded."
+  ],
+  "terms": "CC BY-NC-SA 4.0 (upstream Cholec80 and CholecT50 terms)"
+}

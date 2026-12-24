@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "Francesco/bccd-ouzjz",
+  "key": "bccd",
+  "mode": "auto",
+  "name": "BCCD blood cell images, Roboflow export bccd-ouzjz (cell boxes drawn on the image)",
+  "revision": "2fe1c8ae95d2a46d8c9568846fedb04b16ab3790",
+  "terms": "CC BY 4.0"
+}

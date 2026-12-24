@@ -1,0 +1,18 @@
+{
+  "host": "kaggle",
+  "id": "ucimachinelearning/otoscopic-image-dataset",
+  "key": "otoscopy",
+  "mode": "auto",
+  "name": "Otoscopic Image Dataset (Kaggle)",
+  "revision": "version 1",
+  "sha256": {
+    "otoscopic-image-dataset.zip": "76b0b466a805147a1f13f599f034c2915a9e468f30241ded00882d5c1ccc420e"
+  },
+  "steps": [
+    "The archive is the whole-dataset download of version 1 (90,784,996 bytes); a copy downloaded from the dataset page is named archive.zip and is saved here under the name above."
+  ],
+  "terms": "CC0",
+  "urls": {
+    "otoscopic-image-dataset.zip": "https://www.kaggle.com/api/v1/datasets/download/ucimachinelearning/otoscopic-image-dataset?datasetVersionNumber=1"
+  }
+}

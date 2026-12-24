@@ -1,0 +1,16 @@
+{
+  "host": "huggingface",
+  "id": "raidium/RadImageNet-VQA",
+  "key": "rin_mri_ankle",
+  "mode": "auto",
+  "name": "RadImageNet, MRI ankle and foot group (training split of RadImageNet-VQA)",
+  "place": "radimagenet_vqa",
+  "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+  "steps": [
+    "This copy is gated. Sign in at https://huggingface.co/datasets/raidium/RadImageNet-VQA and request access: you accept the RadImageNet LLC Dataset Research Use Agreement with your own account.",
+    "Set the environment variable HF_TOKEN to an access token of that account before you run `acquire fetch`.",
+    "With `--remote` only the needed row groups are read: 1.51 GB in 13 row groups for this source, 6.48 GB in 57 row groups for the eight RadImageNet sources together. Without it the files are downloaded whole into the folder the eight sources share: 5.8 GB in 10 files for this source, 19.0 GB in 33 files for all eight.",
+    "The agreement does not allow passing the files or any portion of them on to anyone else: keep the originals and the images built from them on your own machine."
+  ],
+  "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)"
+}

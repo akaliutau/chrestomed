@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "MedOtter/BUSI",
+  "key": "busi",
+  "mode": "auto",
+  "name": "BUSI (breast ultrasound images)",
+  "revision": "a1c102bb4aba406bc685b6aa1152fe23f608f091",
+  "terms": "CC BY 4.0"
+}

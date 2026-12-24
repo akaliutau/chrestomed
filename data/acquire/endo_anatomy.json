@@ -1,0 +1,16 @@
+{
+  "host": "s3.unistra.fr",
+  "id": "camma_public/datasets/endoscapes",
+  "key": "endo_anatomy",
+  "mode": "auto",
+  "name": "Endoscapes2023 / Endoscapes-Seg50 (laparoscopic surgery frames with anatomy overlays; held frames only)",
+  "place": "endo_marked",
+  "revision": "endoscapes.zip, 6,285,499,749 bytes",
+  "steps": [
+    "With --remote the needed frames and annotation files are read by byte range and the 6.3 GB archive is not downloaded."
+  ],
+  "terms": "CC BY-NC-SA 4.0",
+  "urls": {
+    "endoscapes.zip": "https://s3.unistra.fr/camma_public/datasets/endoscapes/endoscapes.zip"
+  }
+}

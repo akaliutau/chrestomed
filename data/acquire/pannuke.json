@@ -1,0 +1,15 @@
+{
+  "host": "warwick.ac.uk",
+  "id": "PanNuke fold 1",
+  "key": "pannuke",
+  "mode": "auto",
+  "name": "PanNuke, fold 1 (nuclei in haematoxylin and eosin stained tissue fields)",
+  "revision": "fold_1.zip, 700,275,281 bytes",
+  "sha256": {
+    "fold_1.zip": "6e19ad380300e8ce9480f9ab6a14cc91fa4b6a511609b40e3d70bdf9c881ed0b"
+  },
+  "terms": "CC BY-NC-SA 4.0",
+  "urls": {
+    "fold_1.zip": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/fold_1.zip"
+  }
+}

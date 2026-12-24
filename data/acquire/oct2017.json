@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "chehablab/OCT2017",
+  "key": "oct2017",
+  "mode": "auto",
+  "name": "OCT2017 (retinal optical coherence tomography)",
+  "revision": "0b45730400807a9ca0443103e9fe15a7773fe9e6",
+  "terms": "CC BY 4.0"
+}

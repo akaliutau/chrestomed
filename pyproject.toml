@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chrestomed"
+version = "1.0.0"
+description = "Data-only fit of a stock vision-language model on a curated medical image panel"
+requires-python = ">=3.10"
+license = {text = "CC-BY-NC-SA-4.0"}
+authors = [{name = "Aliaksei Kaliutau"}]
+dependencies = ["Pillow==12.3.0", "huggingface-hub==0.36.0", "numpy>=2.0", "tqdm>=4.66", "PyYAML>=6", "pyarrow==26.0.1"]
+
+[project.optional-dependencies]
+gpu = ["torch==2.8.0", "torchvision==0.23.0", "transformers==4.57.6", "peft==0.17.1", "accelerate==1.12.0", "safetensors>=0.5"]
+test = ["pytest>=8"]
+
+[project.scripts]
+chrestomed = "chrestomed.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chrestomed*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

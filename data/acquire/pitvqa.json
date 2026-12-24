@@ -1,0 +1,19 @@
+{
+  "host": "figshare",
+  "id": "10.5522/04/27004666",
+  "key": "pitvqa",
+  "md5": {
+    "PitVQA-Dataset.zip": "50016974057e72e969e2b90daae46cee"
+  },
+  "mode": "auto",
+  "name": "PitVQA (endoscopic pituitary surgery, phase and step labels)",
+  "revision": "v3",
+  "steps": [
+    "The archive is file 49158880 of https://doi.org/10.5522/04/27004666.v3 (8,111,681,695 bytes). Its member PitVQA-Dataset/images.zip holds the frames and is read in place; nothing has to be unpacked.",
+    "--remote does not reduce the transfer for this source: the inner archive is compressed and has to be read from its start."
+  ],
+  "terms": "CC BY-NC-SA 4.0",
+  "urls": {
+    "PitVQA-Dataset.zip": "https://ndownloader.figshare.com/files/49158880"
+  }
+}

@@ -1,0 +1,1554 @@
+[
+  {
+    "key": "amyloid",
+    "name": "Amyloid-beta plaque tiles from 43 whole slide images (Zenodo record 1470797)",
+    "publisher": "Tang et al. (2019)",
+    "publisher_url": "https://zenodo.org/records/1470797",
+    "copy_read": {
+      "host": "zenodo",
+      "id": "1470797",
+      "revision": "v1.0",
+      "url": "https://zenodo.org/records/1470797",
+      "acquire": "data/acquire/amyloid.json",
+      "doi": "10.5281/zenodo.1470797"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses tiles from the publisher's training slides and the held set uses tiles from its hold-out slides. Only tiles with a single certain class are used.",
+    "unit": "The whole slide image from which the tile was cut (`slide-` followed by the publisher's slide name).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 256×256 JPEG written by the preparation pipeline from the tile in the publisher's archive.",
+    "fit_requests": 1101,
+    "fit_images": 600,
+    "held_requests": 0,
+    "caveat": null,
+    "originals": {
+      "items": 600,
+      "bytes": 22603204
+    },
+    "recipes": {
+      "shrink_jpeg": 600
+    }
+  },
+  {
+    "key": "aptos",
+    "name": "APTOS 2019 Blindness Detection, labelled training set",
+    "publisher": "APTOS 2019 Blindness Detection competition on Kaggle (2019)",
+    "publisher_url": "https://www.kaggle.com/competitions/aptos2019-blindness-detection",
+    "copy_read": {
+      "host": "huggingface",
+      "id": "bumbledeep/aptos",
+      "revision": "f7c39edf349fc59b86a71b593bc74dc444f52279",
+      "url": "https://huggingface.co/datasets/bumbledeep/aptos/tree/f7c39edf349fc59b86a71b593bc74dc444f52279",
+      "acquire": "data/acquire/aptos.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "APTOS 2019 competition rules",
+    "license_class": "research-only/custom-terms",
+    "modality": "optical imaging (fundus photography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the labelled training set of the competition is public. 20% of its images, chosen by hash, are kept out of training.",
+    "unit": "One image, named by a 12-character hexadecimal image key; the dataset gives no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The hosting copy holds 224×224 reductions of the competition images, and the staged file is a JPEG written by the preparation pipeline from that copy.",
+    "fit_requests": 4039,
+    "fit_images": 1453,
+    "held_requests": 24,
+    "caveat": "The hosting copy declares an MIT licence while the competition page makes use subject to the competition rules; the terms field gives the competition rules, whose text is not reproduced here.",
+    "originals": {
+      "items": 1477,
+      "bytes": 103727331
+    },
+    "recipes": {
+      "shrink_jpeg": 1477
+    }
+  },
+  {
+    "key": "bbbc039",
+    "name": "BBBC039v1, Broad Bioimage Benchmark Collection (fluorescence nuclei fields)",
+    "publisher": "Caicedo et al. (2018); collection: Ljosa et al. (2012)",
+    "publisher_url": "https://bbbc.broadinstitute.org/BBBC039",
+    "copy_read": {
+      "host": "data.broadinstitute.org",
+      "id": "BBBC039",
+      "revision": "v1",
+      "url": "https://data.broadinstitute.org/bbbc/BBBC039/images.zip",
+      "acquire": "data/acquire/bbbc039.json",
+      "sha256": {
+        "images.zip": "6f30a5d4fe38c928ded972704f085975f8dc0d65d9aa366df00e5a9d449fddd7"
+      }
+    },
+    "terms": "CC0",
+    "license_class": "permissive",
+    "modality": "fluorescence microscopy (epifluorescence microscopy)",
+    "families": [
+      "metadata"
+    ],
+    "split": "Fields are taken from the publisher's training and validation lists, with training and held fields on different plates. No field from the publisher's test list is used.",
+    "unit": "The plate on which the field of view was imaged (`plate-` followed by the plate number); some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "derived",
+    "image_origin_note": "Rings are drawn around selected nuclei on the publisher's 696×520 field image, and the marked image is stored as a PNG.",
+    "fit_requests": 37,
+    "fit_images": 17,
+    "held_requests": 0,
+    "caveat": null,
+    "originals": {
+      "items": 17,
+      "bytes": 12347986
+    },
+    "recipes": {
+      "bbbc039_rings": 17
+    }
+  },
+  {
+    "key": "bccd",
+    "name": "BCCD blood cell images, Roboflow export bccd-ouzjz (cell boxes drawn on the image)",
+    "publisher": "Shenggan 2017; Roboflow export bccd-ouzjz",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "Francesco/bccd-ouzjz",
+      "revision": "2fe1c8ae95d2a46d8c9568846fedb04b16ab3790",
+      "url": "https://huggingface.co/datasets/Francesco/bccd-ouzjz/tree/2fe1c8ae95d2a46d8c9568846fedb04b16ab3790",
+      "acquire": "data/acquire/bccd.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "cls_from_det",
+      "metadata"
+    ],
+    "split": "Training uses the train split of the export and the held set uses its test split. The export's validation images are not used.",
+    "unit": "One image of the export (`train:` followed by its row number in the export's train split).",
+    "image_origin": "derived",
+    "image_origin_note": "Cell boxes from the export's annotations are drawn in green on the image, which is stored as a JPEG of 512 pixels on the longer side.",
+    "fit_requests": 1183,
+    "fit_images": 634,
+    "held_requests": 12,
+    "caveat": "The hosting copy's licence tag is `cc` without a variant, so the CC BY 4.0 entry was not confirmed from that copy.",
+    "originals": {
+      "items": 267,
+      "bytes": 6988816
+    },
+    "recipes": {
+      "bccd_boxed": 646
+    }
+  },
+  {
+    "key": "bccd_box",
+    "name": "BCCD blood cell images, Roboflow export bccd-ouzjz (box detection requests)",
+    "publisher": "Shenggan 2017; Roboflow export bccd-ouzjz",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "Francesco/bccd-ouzjz",
+      "revision": "2fe1c8ae95d2a46d8c9568846fedb04b16ab3790",
+      "url": "https://huggingface.co/datasets/Francesco/bccd-ouzjz/tree/2fe1c8ae95d2a46d8c9568846fedb04b16ab3790",
+      "acquire": "data/acquire/bccd_box.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "detection",
+      "metadata"
+    ],
+    "split": "Training uses the train split of the export and the held set uses its test split. The export's validation images are not used.",
+    "unit": "One image of the export (`train:` followed by its row number in the export's train split).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The export image is stored without marks as a JPEG of 512 pixels on the longer side, written by the preparation pipeline.",
+    "fit_requests": 1892,
+    "fit_images": 255,
+    "held_requests": 12,
+    "caveat": "The hosting copy's licence tag is `cc` without a variant, so the CC BY 4.0 entry was not confirmed from that copy.",
+    "originals": {
+      "items": 267,
+      "bytes": 6991142
+    },
+    "recipes": {
+      "shrink_jpeg": 267
+    }
+  },
+  {
+    "key": "breakhis",
+    "name": "BreaKHis, Breast Cancer Histopathological Database",
+    "publisher": "Spanhol, Oliveira, Petitjean and Heutte, IEEE Transactions on Biomedical Engineering 63 (2016)",
+    "publisher_url": "https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-BreakHis/",
+    "copy_read": {
+      "host": "www.inf.ufpr.br",
+      "id": "BreaKHis_v1",
+      "revision": "BreaKHis_v1.tar.gz, 4,273,561,758 bytes",
+      "url": "https://www.inf.ufpr.br/vri/databases/BreaKHis_v1.tar.gz",
+      "acquire": "data/acquire/breakhis.json",
+      "sha256": {
+        "BreaKHis_v1.tar.gz": "d118014cf8a58f6d1fc4571e55efb523c932c85cfba2fb05627e455fc40bd640"
+      }
+    },
+    "terms": "Non-commercial research use with attribution (publisher statement)",
+    "license_class": "research-only/custom-terms",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses images from the training partition of the publisher's fold 1, grouped by biopsy case. Cases that occur on both sides of the fold are excluded, so that no image of the fold's test partition enters training.",
+    "unit": "One biopsy case: a 20-character hexadecimal key shared by all images whose file names carry the same year and case number; some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "Of the 98 staged images, 56 are 512×336 JPEG reductions of publisher files and 42 are the publisher's 700×460 PNG files unchanged.",
+    "fit_requests": 206,
+    "fit_images": 98,
+    "held_requests": 0,
+    "caveat": "The publisher's page carries a statement that limits use to non-commercial research and, separately, a CC BY 4.0 link; the terms field follows the more restrictive statement.",
+    "originals": {
+      "items": 96,
+      "bytes": 54207172
+    },
+    "recipes": {
+      "copy": 42,
+      "thumb_jpeg": 56
+    }
+  },
+  {
+    "key": "brisc",
+    "name": "BRISC 2025 (brain tumor MRI classification images)",
+    "publisher": "BRISC 2025 dataset authors; dataset paper https://www.nature.com/articles/s41597-026-06753-y",
+    "publisher_url": "https://www.kaggle.com/datasets/briscdataset/brisc2025",
+    "copy_read": {
+      "host": "figshare",
+      "id": "10.6084/m9.figshare.30533120",
+      "revision": "v1",
+      "url": "https://doi.org/10.6084/m9.figshare.30533120.v1",
+      "acquire": "data/acquire/brisc.json",
+      "sha256": {
+        "brisc2025.zip": "3167e9bdfcb3b2a2502091f41c9bd3f1e2eeb64ec3ad9849680fa760e2e7633d"
+      }
+    },
+    "terms": "CC BY 4.0 (hosting listing)",
+    "license_class": "attribution",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses images from the publisher's training split and the held set uses images from its test split. The dataset gives no patient identifiers.",
+    "unit": "One image file (`brisc-` followed by the publisher's file name without extension); the dataset gives no patient identifier; some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "file as distributed",
+    "image_origin_note": "Each of the 48 staged files has the SHA-256 digest that the publisher's file manifest gives for a file of the training split.",
+    "fit_requests": 206,
+    "fit_images": 48,
+    "held_requests": 80,
+    "caveat": "The Figshare record that was read gave no licence value; CC BY 4.0 is the licence shown on the publisher's Kaggle listing.",
+    "originals": {
+      "items": 128,
+      "bytes": 2725620
+    },
+    "recipes": {
+      "copy": 128
+    }
+  },
+  {
+    "key": "busi",
+    "name": "BUSI (breast ultrasound images)",
+    "publisher": "Al-Dhabyani 2020",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "MedOtter/BUSI",
+      "revision": "a1c102bb4aba406bc685b6aa1152fe23f608f091",
+      "url": "https://huggingface.co/datasets/MedOtter/BUSI/tree/a1c102bb4aba406bc685b6aa1152fe23f608f091",
+      "acquire": "data/acquire/busi.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "ultrasound imaging (B-mode ultrasound)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. 20% of images, chosen by hash, are kept out of training.",
+    "unit": "One image, named by the publisher's file name without extension, for example `benign (132)`.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of at most 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 2139,
+    "fit_images": 590,
+    "held_requests": 0,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 590,
+      "bytes": 127080145
+    },
+    "recipes": {
+      "shrink_jpeg": 590
+    }
+  },
+  {
+    "key": "chestxdet",
+    "name": "ChestX-Det (annotations on NIH ChestX-ray14 films)",
+    "publisher": "Lian 2021 (annotations); NIH ChestX-ray14 (films)",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "MedOtter/ChestX-Det",
+      "revision": "ea938d6920289b0662812885d718420e981267b6",
+      "url": "https://huggingface.co/datasets/MedOtter/ChestX-Det/tree/ea938d6920289b0662812885d718420e981267b6",
+      "acquire": "data/acquire/chestxdet.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "Apache-2.0 annotations on CC0 NIH images",
+    "license_class": "permissive",
+    "modality": "x-ray imaging (chest x-ray)",
+    "families": [
+      "cls_from_det",
+      "cls_from_seg",
+      "detection",
+      "metadata"
+    ],
+    "split": "Training uses publisher training films whose parent film is on the NIH ChestX-ray14 train and validation list and whose patient is on neither the NIH test list nor the NIH box annotation list. The held set uses the publisher's test films.",
+    "unit": "The patient of the parent film in NIH ChestX-ray14 (`nih-patient-` followed by the patient number).",
+    "image_origin": "derived",
+    "image_origin_note": "On requests about a marked finding, a box or a shaded region from the annotations is drawn on the film; detection requests use the film without marks; every film is stored as a JPEG of 512 pixels on the longer side.",
+    "fit_requests": 8832,
+    "fit_images": 4906,
+    "held_requests": 40,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 3878,
+      "bytes": 767480974
+    },
+    "recipes": {
+      "chestxdet_box": 1909,
+      "chestxdet_region": 1929,
+      "shrink_jpeg": 1108
+    }
+  },
+  {
+    "key": "cis_tool",
+    "name": "CholecInstanceSeg (instrument instance masks on laparoscopy frames), human-annotated stream of the SAM3-Joint-Surgical-Dataset compilation",
+    "publisher": "Alabi et al., CholecInstanceSeg (https://doi.org/10.1038/s41597-025-05163-w); parent videos from Cholec80 (Twinanda et al.) and CholecT50 (Nwoye et al.)",
+    "publisher_url": "https://doi.org/10.7303/syn60239970",
+    "copy_read": {
+      "host": "huggingface",
+      "id": "mehmetkeremturkcan/SAM3-Joint-Surgical-Dataset",
+      "revision": "9accd3ac77fb335207ee109a999f54b6e1acbbc0",
+      "url": "https://huggingface.co/datasets/mehmetkeremturkcan/SAM3-Joint-Surgical-Dataset/tree/9accd3ac77fb335207ee109a999f54b6e1acbbc0",
+      "acquire": "data/acquire/cis_tool.json"
+    },
+    "terms": "CC BY-NC-SA 4.0 (upstream Cholec80 and CholecT50 terms)",
+    "license_class": "non-commercial",
+    "modality": "endoscopy (laparoscopy)",
+    "families": [
+      "cls_from_seg",
+      "metadata"
+    ],
+    "split": "Training uses videos 04, 05, 13, 18, 25, 27, 31, 35, 36 and 40, which are on the training side of the compilation's split, of the split recommended by the CholecInstanceSeg authors and of the standard CholecT50 split, and which lie within Cholec80 videos 01 to 40. Only the human-annotated CholecInstanceSeg stream of the compilation is used.",
+    "unit": "The surgical video from which the frame was taken (`cis-video-` followed by the video number); every training row stores the SHA-256 digest of this key instead of the key.",
+    "image_origin": "derived",
+    "image_origin_note": "The outline of one annotated instrument is drawn on a video frame of the compilation, and the marked frame is stored as a 512×288 JPEG.",
+    "fit_requests": 636,
+    "fit_images": 136,
+    "held_requests": 0,
+    "caveat": "The licence of the CholecInstanceSeg annotation record was not confirmed; the terms field gives the CC BY-NC-SA 4.0 terms of the parent videos.",
+    "originals": {
+      "items": 272,
+      "bytes": 78842349
+    },
+    "recipes": {
+      "cis_outline": 136
+    }
+  },
+  {
+    "key": "dsad",
+    "name": "Dresden Surgical Anatomy Dataset (DSAD), single_organ subset (organ outline drawn on the frame)",
+    "publisher": "Carstens 2023",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "nct-tso/dsad",
+      "revision": "010f843e7231420408ab2c878eb46c8df70f390d",
+      "url": "https://huggingface.co/datasets/nct-tso/dsad/tree/010f843e7231420408ab2c878eb46c8df70f390d",
+      "acquire": "data/acquire/dsad.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "endoscopy (laparoscopy)",
+    "families": [
+      "cls_from_seg",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's training surgeries and the held set uses its validation surgeries. The test surgeries are not read.",
+    "unit": "One surgery (`surgery-` followed by the publisher's surgery number).",
+    "image_origin": "derived",
+    "image_origin_note": "The outline of one anatomical structure from the publisher's masks is drawn in red on the frame, which is stored as a JPEG of 512 pixels on the longer side.",
+    "fit_requests": 6776,
+    "fit_images": 1448,
+    "held_requests": 0,
+    "caveat": null,
+    "originals": {
+      "items": 2896,
+      "bytes": 2136765995
+    },
+    "recipes": {
+      "dsad_outline": 1448
+    }
+  },
+  {
+    "key": "dsad_box",
+    "name": "Dresden Surgical Anatomy Dataset (DSAD), single_organ subset (box detection requests)",
+    "publisher": "Carstens 2023",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "nct-tso/dsad",
+      "revision": "010f843e7231420408ab2c878eb46c8df70f390d",
+      "url": "https://huggingface.co/datasets/nct-tso/dsad/tree/010f843e7231420408ab2c878eb46c8df70f390d",
+      "acquire": "data/acquire/dsad_box.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "endoscopy (laparoscopy)",
+    "families": [
+      "detection",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's training surgeries and the held set uses its validation surgeries. The test surgeries are not read.",
+    "unit": "One surgery (`surgery-` followed by the publisher's surgery number).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The frame is stored without marks as a JPEG of 512 pixels on the longer side, written by the preparation pipeline.",
+    "fit_requests": 4192,
+    "fit_images": 448,
+    "held_requests": 0,
+    "caveat": null,
+    "originals": {
+      "items": 448,
+      "bytes": 652240312
+    },
+    "recipes": {
+      "dsad_frame": 448
+    }
+  },
+  {
+    "key": "endo_marked",
+    "name": "Endoscapes2023 / Endoscapes-Seg50 (laparoscopic surgery frames with instrument overlays)",
+    "publisher": "CAMMA; Murali 2023",
+    "publisher_url": "https://github.com/CAMMA-public/Endoscapes",
+    "copy_read": {
+      "host": "s3.unistra.fr",
+      "id": "camma_public/datasets/endoscapes",
+      "revision": "endoscapes.zip, 6,285,499,749 bytes",
+      "url": "https://s3.unistra.fr/camma_public/datasets/endoscapes/endoscapes.zip",
+      "acquire": "data/acquire/endo_marked.json"
+    },
+    "terms": "CC BY-NC-SA 4.0",
+    "license_class": "non-commercial",
+    "modality": "endoscopy (laparoscopy)",
+    "families": [
+      "metadata"
+    ],
+    "split": "Training frames come from the surgeries of the publisher's training partition and held frames from the surgeries of its validation partition. No test frame is used.",
+    "unit": "The surgical video from which the frame was taken (`video-` followed by the publisher's video number); some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "derived",
+    "image_origin_note": "Instrument masks of the release are drawn as coloured overlays on the frame, which is stored as a JPEG of 512 pixels on the longer side.",
+    "fit_requests": 88,
+    "fit_images": 15,
+    "held_requests": 18,
+    "caveat": null,
+    "originals": {
+      "items": 35,
+      "bytes": 6154539
+    },
+    "recipes": {
+      "endoscapes_overlay": 33
+    }
+  },
+  {
+    "key": "fetal_planes",
+    "name": "FETAL_PLANES_DB (maternal-fetal ultrasound standard planes)",
+    "publisher": "Burgos-Artizzu et al. (2020)",
+    "publisher_url": "https://zenodo.org/records/3904280",
+    "copy_read": {
+      "host": "zenodo",
+      "id": "3904280",
+      "revision": "FETAL_PLANES_ZENODO.zip, 2,088,522,169 bytes",
+      "url": "https://zenodo.org/records/3904280",
+      "acquire": "data/acquire/fetal_planes.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "ultrasound imaging (B-mode ultrasound)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The publisher's train and test split is used, in which no patient is on both sides. Training uses 40 images from 40 patients of the training side, eight for each of five standard planes.",
+    "unit": "One patient: a 24-character hexadecimal key computed by hashing the publisher's patient number; some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "Each publisher PNG was converted to RGB, reduced to at most 512 pixels on the longer side and saved again as a PNG.",
+    "fit_requests": 283,
+    "fit_images": 40,
+    "held_requests": 0,
+    "caveat": null,
+    "originals": {
+      "items": 40,
+      "bytes": 6081556
+    },
+    "recipes": {
+      "thumb_png": 40
+    }
+  },
+  {
+    "key": "hep2",
+    "name": "HEp-2 cell images (ICPR 2014 HEp-2 cell classification)",
+    "publisher": "ICPR 2014 HEp-2 cell classification",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "Genius-Society/HEp2",
+      "revision": "b10ce3af60c6d7d66e1be96d20a9dbdd2904d4a1",
+      "url": "https://huggingface.co/datasets/Genius-Society/HEp2/tree/b10ce3af60c6d7d66e1be96d20a9dbdd2904d4a1",
+      "acquire": "data/acquire/hep2.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "MIT",
+    "license_class": "permissive",
+    "modality": "fluorescence microscopy (indirect immunofluorescence)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's train part and the held set uses its test part. The validation part is not used.",
+    "unit": "One cell image (`train:` followed by its row number in the train split of the hosting copy).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 78×78 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 4526,
+    "fit_images": 2052,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 2076,
+      "bytes": 7932599
+    },
+    "recipes": {
+      "shrink_jpeg": 2076
+    }
+  },
+  {
+    "key": "hushem",
+    "name": "HuSHeM (Human Sperm Head Morphology)",
+    "publisher": "Shaker 2017",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "kaggle",
+      "id": "orvile/hushem-dataset",
+      "revision": "3",
+      "url": "https://www.kaggle.com/datasets/orvile/hushem-dataset",
+      "acquire": "data/acquire/hushem.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY-SA 4.0",
+    "license_class": "share-alike",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. 20% of images, chosen by hash, are kept out of training.",
+    "unit": "One image, named by the Kaggle dataset identifier followed by its file path in the archive.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The BMP image of the Kaggle archive was written again as a 131×131 JPEG.",
+    "fit_requests": 268,
+    "fit_images": 137,
+    "held_requests": 0,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 137,
+      "bytes": 7103230
+    },
+    "recipes": {
+      "shrink_jpeg": 137
+    }
+  },
+  {
+    "key": "idrid",
+    "name": "IDRiD (lesion segmentation set)",
+    "publisher": "Porwal 2018",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "MedOtter/IDRiD",
+      "revision": "ef42758f47852cdd7492bbf092cd6d6fccedabe8",
+      "url": "https://huggingface.co/datasets/MedOtter/IDRiD/tree/ef42758f47852cdd7492bbf092cd6d6fccedabe8",
+      "acquire": "data/acquire/idrid.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "optical imaging (fundus photography)",
+    "families": [
+      "cls_from_seg",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's 54 training images of the segmentation set and the held set uses its 27 test images.",
+    "unit": "One fundus photograph, named by the publisher's image identifier (`IDRiD_` followed by a number).",
+    "image_origin": "derived",
+    "image_origin_note": "One lesion type from the publisher's masks is drawn on the photograph as red shading or as a contour, and the marked photograph is stored as a JPEG of 512 pixels on the longer side.",
+    "fit_requests": 543,
+    "fit_images": 206,
+    "held_requests": 0,
+    "caveat": "The hosting copy carries no licence tag, and the CC BY 4.0 entry was not checked against the original publisher.",
+    "originals": {
+      "items": 134,
+      "bytes": 192413292
+    },
+    "recipes": {
+      "idrid_outlined": 103,
+      "idrid_shaded": 103
+    }
+  },
+  {
+    "key": "isic2019",
+    "name": "ISIC 2019 challenge training images (BCN20000, HAM10000, MSK)",
+    "publisher": "ISIC 2019 challenge (2019)",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "MaksLew/ISIC2019",
+      "revision": "ddcacbe899c781ceef6ba25a727ae177034fdf9d",
+      "url": "https://huggingface.co/datasets/MaksLew/ISIC2019/tree/ddcacbe899c781ceef6ba25a727ae177034fdf9d",
+      "acquire": "data/acquire/isic2019.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY-NC 4.0",
+    "license_class": "non-commercial",
+    "modality": "optical imaging (dermoscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses the challenge's training images, of which 20% of lesions, chosen by hash, are kept out. The challenge's test images are not used.",
+    "unit": "One lesion, named in `unit` by the lesion identifier of the challenge metadata (prefix `BCN_`, `HAM_` or `MSK`); on part of the rows the `group` field names the image instead (`lesion-ISIC_` followed by the image number).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 4020,
+    "fit_images": 1477,
+    "held_requests": 0,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 1477,
+      "bytes": 67850166
+    },
+    "recipes": {
+      "shrink_jpeg": 1477
+    }
+  },
+  {
+    "key": "jsiec",
+    "name": "JSIEC 1000 fundus images, 39 classes",
+    "publisher": "Cen 2021",
+    "publisher_url": "https://www.kaggle.com/datasets/linchundan/fundusimage1000",
+    "copy_read": {
+      "host": "kaggle",
+      "id": "linchundan/fundusimage1000",
+      "revision": "4",
+      "url": "https://www.kaggle.com/datasets/linchundan/fundusimage1000",
+      "acquire": "data/acquire/jsiec.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "Open Database License; contents under Database Contents License 1.0",
+    "license_class": "share-alike",
+    "modality": "optical imaging (fundus photography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. 20% of images, chosen by hash, are kept out of training.",
+    "unit": "One image, named by the Kaggle dataset identifier followed by its file path in the archive.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 1898,
+    "fit_images": 641,
+    "held_requests": 0,
+    "caveat": "Two licence statements exist for this Kaggle dataset, the Open Database License for the database and the Database Contents License 1.0 for its contents; the licence class follows the first.",
+    "originals": {
+      "items": 641,
+      "bytes": 287327955
+    },
+    "recipes": {
+      "shrink_jpeg": 641
+    }
+  },
+  {
+    "key": "kather2016",
+    "name": "Kather-texture-2016 (colorectal histology textures)",
+    "publisher": "Kather 2016",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "1aurent/Kather-texture-2016",
+      "revision": "a84c9fdef255a5278b1c639aea095415bf8c15fa",
+      "url": "https://huggingface.co/datasets/1aurent/Kather-texture-2016/tree/a84c9fdef255a5278b1c639aea095415bf8c15fa",
+      "acquire": "data/acquire/kather2016.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. Training uses tiles from six of the ten source slides; slides 03, 05, 07 and 10 are kept out of training.",
+    "unit": "One of the ten source slides from which the tile was cut (`slide-` followed by the slide number).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 150×150 JPEG written by the preparation pipeline from the tile in the hosting copy.",
+    "fit_requests": 2559,
+    "fit_images": 1374,
+    "held_requests": 0,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 1374,
+      "bytes": 89899204
+    },
+    "recipes": {
+      "shrink_jpeg": 1374
+    }
+  },
+  {
+    "key": "kermany_cxr",
+    "name": "Kermany paediatric chest radiographs (chest-xray-pneumonia)",
+    "publisher": "Kermany 2018",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "hf-vision/chest-xray-pneumonia",
+      "revision": "c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc",
+      "url": "https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia/tree/c1a67c18df1a52ec332ffc00418f4eaa61a9f2bc",
+      "acquire": "data/acquire/kermany_cxr.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "x-ray imaging (chest x-ray)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's train split and the held set uses its test split.",
+    "unit": "One image, named by its data file and row number in the hosting copy.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of at most 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 3164,
+    "fit_images": 2048,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 2072,
+      "bytes": 716346050
+    },
+    "recipes": {
+      "shrink_jpeg": 2072
+    }
+  },
+  {
+    "key": "knee_kl",
+    "name": "Knee Osteoarthritis Dataset with Severity Grading (knee radiographs of the Osteoarthritis Initiative with Kellgren-Lawrence grades)",
+    "publisher": "Chen 2018",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "kaggle",
+      "id": "shashwatwork/knee-osteoarthritis-dataset-with-severity",
+      "revision": "1",
+      "url": "https://www.kaggle.com/datasets/shashwatwork/knee-osteoarthritis-dataset-with-severity",
+      "acquire": "data/acquire/knee_kl.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "x-ray imaging (radiography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's train folder and the held set uses its test folder, which holds other patients.",
+    "unit": "One patient (`patient-` followed by the patient identifier).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the Kaggle archive.",
+    "fit_requests": 2727,
+    "fit_images": 1802,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 1826,
+      "bytes": 39646671
+    },
+    "recipes": {
+      "shrink_jpeg": 1826
+    }
+  },
+  {
+    "key": "kvasir_v2",
+    "name": "Kvasir v2 (gastrointestinal endoscopy)",
+    "publisher": "Pogorelov et al. (2017), https://doi.org/10.1145/3083187.3083212",
+    "publisher_url": "https://datasets.simula.no/kvasir/",
+    "copy_read": {
+      "host": "huggingface",
+      "id": "San-D/Kvasir_V2",
+      "revision": "13644712602b6d08a949e8dd1cb9c6ad18bb48bf",
+      "url": "https://huggingface.co/datasets/San-D/Kvasir_V2/tree/13644712602b6d08a949e8dd1cb9c6ad18bb48bf",
+      "acquire": "data/acquire/kvasir_v2.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "Research and educational use (Kvasir terms)",
+    "license_class": "research-only/custom-terms",
+    "modality": "endoscopy (white-light endoscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. 20% of images, chosen by hash, are kept out of training.",
+    "unit": "One image, named by the identifier of the hosting copy followed by its file path in that copy; the dataset gives no patient identifier; some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 2400,
+    "fit_images": 120,
+    "held_requests": 40,
+    "caveat": "The terms field is a short summary of the publisher's terms of use and was not checked against their full text.",
+    "originals": {
+      "items": 160,
+      "bytes": 53170021
+    },
+    "recipes": {
+      "shrink_jpeg": 160
+    }
+  },
+  {
+    "key": "mhsma",
+    "name": "MHSMA (Modified Human Sperm Morphology Analysis)",
+    "publisher": "Javadi 2019",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "eyenpi/mhsma",
+      "revision": "a7a41a8c357f93b922478515da08b96a88631fee",
+      "url": "https://huggingface.co/datasets/eyenpi/mhsma/tree/a7a41a8c357f93b922478515da08b96a88631fee",
+      "acquire": "data/acquire/mhsma.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY-SA 4.0",
+    "license_class": "share-alike",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's train part and the held set uses its test part. The validation part is not used.",
+    "unit": "One sperm image (`train:` followed by its row number in the train split of the hosting copy).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 64×64 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 5533,
+    "fit_images": 998,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 1022,
+      "bytes": 4186112
+    },
+    "recipes": {
+      "mhsma_pixels": 1022
+    }
+  },
+  {
+    "key": "nct_crc",
+    "name": "NCT-CRC-HE (NCT-CRC-HE-100K and CRC-VAL-HE-7K)",
+    "publisher": "Kather 2018",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "1aurent/NCT-CRC-HE",
+      "revision": "97765ecb14bf11ce7bb8779a1097d187844a67cb",
+      "url": "https://huggingface.co/datasets/1aurent/NCT-CRC-HE/tree/97765ecb14bf11ce7bb8779a1097d187844a67cb",
+      "acquire": "data/acquire/nct_crc.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses tiles of NCT-CRC-HE-100K, read from eight of the 31 data files of the hosting copy. The held set uses CRC-VAL-HE-7K, which the publisher took from other patients.",
+    "unit": "One tissue tile, named by its tile name (class code followed by a tile code).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the tile in the hosting copy.",
+    "fit_requests": 4015,
+    "fit_images": 2052,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 2076,
+      "bytes": 315963346
+    },
+    "recipes": {
+      "shrink_jpeg": 2076
+    }
+  },
+  {
+    "key": "oct2017",
+    "name": "OCT2017 (retinal optical coherence tomography)",
+    "publisher": "Kermany 2018",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "chehablab/OCT2017",
+      "revision": "0b45730400807a9ca0443103e9fe15a7773fe9e6",
+      "url": "https://huggingface.co/datasets/chehablab/OCT2017/tree/0b45730400807a9ca0443103e9fe15a7773fe9e6",
+      "acquire": "data/acquire/oct2017.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "optical imaging (optical coherence tomography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses the publisher's train split and the held set uses its test split.",
+    "unit": "One patient (`patient-` followed by the patient identifier).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of at most 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 5503,
+    "fit_images": 2048,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 2072,
+      "bytes": 142540870
+    },
+    "recipes": {
+      "shrink_jpeg": 2072
+    }
+  },
+  {
+    "key": "otoscopy",
+    "name": "Otoscopic Image Dataset (Kaggle)",
+    "publisher": "Kaggle listing by UCI Machine Learning; original authors not identified",
+    "publisher_url": "https://www.kaggle.com/datasets/ucimachinelearning/otoscopic-image-dataset",
+    "copy_read": {
+      "host": "kaggle",
+      "id": "ucimachinelearning/otoscopic-image-dataset",
+      "revision": "version 1",
+      "url": "https://www.kaggle.com/datasets/ucimachinelearning/otoscopic-image-dataset",
+      "acquire": "data/acquire/otoscopy.json",
+      "sha256": {
+        "otoscopic-image-dataset.zip": "76b0b466a805147a1f13f599f034c2915a9e468f30241ded00882d5c1ccc420e"
+      }
+    },
+    "terms": "CC0",
+    "license_class": "permissive",
+    "modality": "endoscopy (otoscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "No publisher split is known. For each of five labels, 54 training files and 18 held files were selected by hash, and two training images that matched held images were removed.",
+    "unit": "One image file, named by a 24-character hexadecimal key with the prefix `oto-`; the dataset gives no patient identifier; some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "file as distributed",
+    "image_origin_note": "The staged files are 500×500 JPEG files of the Kaggle archive, stored without re-encoding.",
+    "fit_requests": 388,
+    "fit_images": 40,
+    "held_requests": 0,
+    "caveat": "The original authors and the collection behind this Kaggle dataset are not identified; CC0 is the licence shown on the Kaggle listing.",
+    "originals": {
+      "items": 40,
+      "bytes": 1177412
+    },
+    "recipes": {
+      "copy": 40
+    }
+  },
+  {
+    "key": "padufes",
+    "name": "PAD-UFES-20 (smartphone images of skin lesions)",
+    "publisher": "Pacheco 2020",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "chehablab/PAD-UFES-20",
+      "revision": "db6a195e84dfbb7b8c9d7506882e42946bbcaa7d",
+      "url": "https://huggingface.co/datasets/chehablab/PAD-UFES-20/tree/db6a195e84dfbb7b8c9d7506882e42946bbcaa7d",
+      "acquire": "data/acquire/padufes.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "optical imaging (clinical photography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. 20% of patients, chosen by hash, are kept out of training.",
+    "unit": "One patient, named by the publisher's patient identifier (`PAT_` followed by a number).",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of at most 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 2526,
+    "fit_images": 944,
+    "held_requests": 0,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 944,
+      "bytes": 1469344459
+    },
+    "recipes": {
+      "shrink_jpeg": 944
+    }
+  },
+  {
+    "key": "palm",
+    "name": "iChallenge-PALM19 (PALM pathologic myopia challenge)",
+    "publisher": "Fu 2019",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "MedOtter/iChallenge-PALM19",
+      "revision": "a4d419718fce4e768dcefc793ec9bb11e4480aea",
+      "url": "https://huggingface.co/datasets/MedOtter/iChallenge-PALM19/tree/a4d419718fce4e768dcefc793ec9bb11e4480aea",
+      "acquire": "data/acquire/palm.json"
+    },
+    "terms": "CC0",
+    "license_class": "permissive",
+    "modality": "optical imaging (fundus photography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training and held images both come from the challenge's training set, of which 20% of images, chosen by hash, are kept out of training. The challenge's validation and test sets are not used.",
+    "unit": "One image, named by the challenge's image identifier, for example `P0195`.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a JPEG of 512 pixels on the longer side, written by the preparation pipeline from the image in the copy that was read.",
+    "fit_requests": 928,
+    "fit_images": 327,
+    "held_requests": 0,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 327,
+      "bytes": 433483073
+    },
+    "recipes": {
+      "shrink_jpeg": 327
+    }
+  },
+  {
+    "key": "pannuke",
+    "name": "PanNuke, fold 1 (nuclei in haematoxylin and eosin stained tissue fields)",
+    "publisher": "Gamper et al. (2019, 2020)",
+    "publisher_url": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/",
+    "copy_read": {
+      "host": "warwick.ac.uk",
+      "id": "PanNuke fold 1",
+      "revision": "fold_1.zip, 700,275,281 bytes",
+      "url": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/fold_1.zip",
+      "acquire": "data/acquire/pannuke.json",
+      "sha256": {
+        "fold_1.zip": "6e19ad380300e8ce9480f9ab6a14cc91fa4b6a511609b40e3d70bdf9c881ed0b"
+      }
+    },
+    "terms": "CC BY-NC-SA 4.0",
+    "license_class": "non-commercial",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "cls_from_seg",
+      "metadata"
+    ],
+    "split": "Only fold 1 is used; folds 2 and 3 are not read. Fields of cervical, esophageal, lung, pancreatic, prostate and thyroid tissue are kept out of training.",
+    "unit": "One 256×256 field of fold 1 (`pan1-` followed by the field's index in the fold); the publisher gives no slide identifier; some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "derived",
+    "image_origin_note": "An outline is drawn around one annotated nucleus on a 256×256 field, and the marked field is stored as a PNG.",
+    "fit_requests": 287,
+    "fit_images": 132,
+    "held_requests": 32,
+    "caveat": "The publisher gives no slide identifiers, so independence of training and held fields at slide level is not verified.",
+    "originals": {
+      "items": 328,
+      "bytes": 343932928
+    },
+    "recipes": {
+      "pannuke_ring": 164
+    }
+  },
+  {
+    "key": "pbc",
+    "name": "PBC (peripheral blood cells, Hospital Clinic Barcelona)",
+    "publisher": "Acevedo 2020",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "chehablab/PBC",
+      "revision": "e67b697e8946b83d5afd99e701240138c8cf5421",
+      "url": "https://huggingface.co/datasets/chehablab/PBC/tree/e67b697e8946b83d5afd99e701240138c8cf5421",
+      "acquire": "data/acquire/pbc.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "The dataset has no official split. 20% of images, chosen by hash, are kept out of training.",
+    "unit": "One image, named by its image name, for example `LY_832073`; the dataset gives no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a roughly 360×363 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 3993,
+    "fit_images": 2048,
+    "held_requests": 24,
+    "caveat": "The licence is the one declared for the hosting copy and was not checked against the original publisher.",
+    "originals": {
+      "items": 2072,
+      "bytes": 33919782
+    },
+    "recipes": {
+      "shrink_jpeg": 2072
+    }
+  },
+  {
+    "key": "pcam",
+    "name": "PatchCamelyon (PCam), lymph node patches",
+    "publisher": "Veeling et al. (2018)",
+    "publisher_url": "https://github.com/basveeling/pcam",
+    "copy_read": {
+      "host": "huggingface",
+      "id": "1aurent/PatchCamelyon",
+      "revision": "e4bd149e7a868a9d811fdd9f9a9fb78c05c104ab",
+      "url": "https://huggingface.co/datasets/1aurent/PatchCamelyon/tree/e4bd149e7a868a9d811fdd9f9a9fb78c05c104ab",
+      "acquire": "data/acquire/pcam.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "CC0",
+    "license_class": "permissive",
+    "modality": "digital pathology (histopathology patch)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Patches come from the publisher's training split; of the 192 patches that were read, 50 were kept out of training by hash. No patch of the official validation or test split is used.",
+    "unit": "One patch (`pcam-` followed by a patch number assigned when the patches were read); some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 96×96 JPEG written by the preparation pipeline from the patch in the hosting copy.",
+    "fit_requests": 316,
+    "fit_images": 40,
+    "held_requests": 24,
+    "caveat": null,
+    "originals": {
+      "items": 64,
+      "bytes": 1520385
+    },
+    "recipes": {
+      "shrink_jpeg": 64
+    }
+  },
+  {
+    "key": "pitvqa",
+    "name": "PitVQA (endoscopic pituitary surgery, phase and step labels)",
+    "publisher": "PitVQA authors, University College London release; authors' repository https://github.com/mobarakol/PitVQA",
+    "publisher_url": "https://doi.org/10.5522/04/27004666",
+    "copy_read": {
+      "host": "figshare",
+      "id": "10.5522/04/27004666",
+      "revision": "v3",
+      "url": "https://doi.org/10.5522/04/27004666.v3",
+      "acquire": "data/acquire/pitvqa.json",
+      "md5": {
+        "PitVQA-Dataset.zip": "50016974057e72e969e2b90daae46cee"
+      }
+    },
+    "terms": "CC BY-NC-SA 4.0",
+    "license_class": "non-commercial",
+    "modality": "endoscopy (white-light endoscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses 17 operations (videos 03, 04, 05, 07, 08, 09, 10, 11, 14, 15, 16, 17, 18, 19, 20, 22 and 23) that are on the training side of both the authors' sequence split and the split suggested for the PitVis challenge. Videos 02, 06, 12, 13 and 24 are held, and videos 01, 21 and 25 are not used.",
+    "unit": "One operation (`pit-` followed by the publisher's video number); every training row stores the SHA-256 digest of this key instead of the key.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The 224×224 frame supplied in the release was written again as a JPEG, so the staged digest differs from the digest of the publisher's file.",
+    "fit_requests": 4511,
+    "fit_images": 482,
+    "held_requests": 0,
+    "caveat": null,
+    "originals": {
+      "items": 482,
+      "bytes": 34968371
+    },
+    "recipes": {
+      "thumb_jpeg": 482
+    }
+  },
+  {
+    "key": "rfmid",
+    "name": "RFMiD (retinal fundus images, disease labels)",
+    "publisher": "RFMiD authors; release paper https://www.mdpi.com/2306-5729/6/2/14",
+    "publisher_url": "https://www.mdpi.com/2306-5729/6/2/14",
+    "copy_read": {
+      "host": "huggingface",
+      "id": "ctmedtech/RFMID",
+      "revision": "16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da",
+      "url": "https://huggingface.co/datasets/ctmedtech/RFMID/tree/16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da",
+      "acquire": "data/acquire/rfmid.json"
+    },
+    "terms": "CC BY 4.0",
+    "license_class": "attribution",
+    "modality": "optical imaging (fundus photography)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Training uses images of the publisher's training set and the held set uses images of its validation set. The publisher's test set is not used.",
+    "unit": "One fundus image (`rfmid-fit-` followed by the publisher's training image number); some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The PNG photograph of the hosting copy was reduced to 512 pixels on the longer side and saved as a JPEG.",
+    "fit_requests": 177,
+    "fit_images": 32,
+    "held_requests": 24,
+    "caveat": "Patient identifiers and image-use terms were not reconciled with the original release.",
+    "originals": {
+      "items": 56,
+      "bytes": 169525206
+    },
+    "recipes": {
+      "thumb_jpeg": 56
+    }
+  },
+  {
+    "key": "rin_ct_abdomen",
+    "name": "RadImageNet, CT abdomen group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_ct_abdomen.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "computed tomography (conventional CT)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 5502,
+    "fit_images": 2396,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 2420,
+      "bytes": 91054396
+    },
+    "recipes": {
+      "shrink_jpeg": 2420
+    }
+  },
+  {
+    "key": "rin_ct_lung",
+    "name": "RadImageNet, CT lung group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_ct_lung.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "computed tomography (conventional CT)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 1203,
+    "fit_images": 525,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 549,
+      "bytes": 27050764
+    },
+    "recipes": {
+      "shrink_jpeg": 549
+    }
+  },
+  {
+    "key": "rin_mri_abdomen",
+    "name": "RadImageNet, MRI abdomen group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_mri_abdomen.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 4933,
+    "fit_images": 2144,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 2168,
+      "bytes": 95510555
+    },
+    "recipes": {
+      "shrink_jpeg": 2168
+    }
+  },
+  {
+    "key": "rin_mri_ankle",
+    "name": "RadImageNet, MRI ankle and foot group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_mri_ankle.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 4588,
+    "fit_images": 2001,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 2025,
+      "bytes": 93020398
+    },
+    "recipes": {
+      "shrink_jpeg": 2025
+    }
+  },
+  {
+    "key": "rin_mri_hip",
+    "name": "RadImageNet, MRI hip group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_mri_hip.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 2835,
+    "fit_images": 1232,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 1256,
+      "bytes": 57823840
+    },
+    "recipes": {
+      "shrink_jpeg": 1256
+    }
+  },
+  {
+    "key": "rin_mri_knee",
+    "name": "RadImageNet, MRI knee group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_mri_knee.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 3580,
+    "fit_images": 1555,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 1579,
+      "bytes": 74612582
+    },
+    "recipes": {
+      "shrink_jpeg": 1579
+    }
+  },
+  {
+    "key": "rin_mri_shoulder",
+    "name": "RadImageNet, MRI shoulder group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_mri_shoulder.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 2711,
+    "fit_images": 1176,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 1200,
+      "bytes": 61333716
+    },
+    "recipes": {
+      "shrink_jpeg": 1200
+    }
+  },
+  {
+    "key": "rin_mri_spine",
+    "name": "RadImageNet, MRI spine group (training split of RadImageNet-VQA)",
+    "publisher": "Mei 2022; licensor RadImageNet LLC",
+    "publisher_url": null,
+    "copy_read": {
+      "host": "huggingface",
+      "id": "raidium/RadImageNet-VQA",
+      "revision": "9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "url": "https://huggingface.co/datasets/raidium/RadImageNet-VQA/tree/9add2548cca069f088b9d0e44bfac849a53a5c31",
+      "acquire": "data/acquire/rin_mri_spine.json",
+      "revision_note": "The revision was not recorded when the data were first read. This is the revision of 23 December 2026, from which every prepared image was rebuilt byte for byte."
+    },
+    "terms": "RadImageNet LLC Dataset Research Use Agreement (non-commercial research)",
+    "license_class": "research-only/custom-terms",
+    "modality": "magnetic resonance imaging (structural MRI)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "Only the training split of RadImageNet-VQA is read. Eight images per class, chosen by hash, are kept out of training; the release has no patient identifiers, so a held image may share a patient with a training image.",
+    "unit": "One image, named by its class folder and its position in the training data files of the hosting copy; the release has no patient identifier.",
+    "image_origin": "re-encoded from the original",
+    "image_origin_note": "The staged file is a 224×224 JPEG written by the preparation pipeline from the image in the hosting copy.",
+    "fit_requests": 1803,
+    "fit_images": 791,
+    "held_requests": 24,
+    "caveat": "Access to the hosting copy is gated, and the text of the agreement named in the terms field is not reproduced here.",
+    "originals": {
+      "items": 815,
+      "bytes": 39870336
+    },
+    "recipes": {
+      "shrink_jpeg": 815
+    }
+  },
+  {
+    "key": "sipakmed",
+    "name": "SIPaKMeD (cervical cells in Pap smear images)",
+    "publisher": "Plissiti, Dimitrakopoulos, Sfikas, Nikou, Krikoni and Charchanti, IEEE ICIP 2018",
+    "publisher_url": "https://www.cs.uoi.gr/~marina/sipakmed.html",
+    "copy_read": {
+      "host": "huggingface",
+      "id": "rjaditya/sipakmed-dataset",
+      "revision": "410caaa75bcbe9ee25c68df7ab3e82a985eba180",
+      "url": "https://huggingface.co/datasets/rjaditya/sipakmed-dataset/tree/410caaa75bcbe9ee25c68df7ab3e82a985eba180",
+      "acquire": "data/acquire/sipakmed.json"
+    },
+    "terms": "Experimental use with citation (authors' statement)",
+    "license_class": "research-only/custom-terms",
+    "modality": "light microscopy (brightfield microscopy)",
+    "families": [
+      "classification",
+      "metadata"
+    ],
+    "split": "No publisher split is known. One publisher cell crop is used per cluster image; 30 clusters per cell type were available for training and 12 per type are held.",
+    "unit": "One cell cluster image of the publisher (`sipak-` followed by the class folder and the cluster number); some rows store the SHA-256 digest of this key instead.",
+    "image_origin": "file as distributed",
+    "image_origin_note": "The staged files are the BMP cell crops as stored in the hosting copy.",
+    "fit_requests": 177,
+    "fit_images": 50,
+    "held_requests": 0,
+    "caveat": "The terms field paraphrases the authors' statement on the dataset page and is not its exact wording.",
+    "originals": {
+      "items": 50,
+      "bytes": 8098080
+    },
+    "recipes": {
+      "copy": 50
+    }
+  }
+]

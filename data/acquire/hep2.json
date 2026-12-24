@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "Genius-Society/HEp2",
+  "key": "hep2",
+  "mode": "auto",
+  "name": "HEp-2 cell images (ICPR 2014 HEp-2 cell classification)",
+  "revision": "b10ce3af60c6d7d66e1be96d20a9dbdd2904d4a1",
+  "terms": "MIT"
+}

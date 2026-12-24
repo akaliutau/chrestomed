@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "MaksLew/ISIC2019",
+  "key": "isic2019",
+  "mode": "auto",
+  "name": "ISIC 2019 challenge training images (BCN20000, HAM10000, MSK)",
+  "revision": "ddcacbe899c781ceef6ba25a727ae177034fdf9d",
+  "terms": "CC BY-NC 4.0"
+}

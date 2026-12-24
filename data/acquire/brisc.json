@@ -1,0 +1,18 @@
+{
+  "host": "figshare",
+  "id": "10.6084/m9.figshare.30533120",
+  "key": "brisc",
+  "mode": "auto",
+  "name": "BRISC 2025 (brain tumor MRI classification images)",
+  "revision": "v1",
+  "sha256": {
+    "brisc2025.zip": "3167e9bdfcb3b2a2502091f41c9bd3f1e2eeb64ec3ad9849680fa760e2e7633d"
+  },
+  "steps": [
+    "The archive is file 59298329 of https://doi.org/10.6084/m9.figshare.30533120.v1 (260,175,408 bytes)."
+  ],
+  "terms": "CC BY 4.0 (hosting listing)",
+  "urls": {
+    "brisc2025.zip": "https://ndownloader.figshare.com/files/59298329"
+  }
+}

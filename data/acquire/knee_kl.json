@@ -1,0 +1,12 @@
+{
+  "host": "kaggle",
+  "id": "shashwatwork/knee-osteoarthritis-dataset-with-severity",
+  "key": "knee_kl",
+  "mode": "auto",
+  "name": "Knee Osteoarthritis Dataset with Severity Grading (knee radiographs of the Osteoarthritis Initiative with Kellgren-Lawrence grades)",
+  "revision": "1",
+  "terms": "CC BY 4.0",
+  "urls": {
+    "archive.zip": "https://www.kaggle.com/api/v1/datasets/download/shashwatwork/knee-osteoarthritis-dataset-with-severity?datasetVersionNumber=1"
+  }
+}

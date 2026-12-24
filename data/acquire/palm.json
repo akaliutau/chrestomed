@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "MedOtter/iChallenge-PALM19",
+  "key": "palm",
+  "mode": "auto",
+  "name": "iChallenge-PALM19 (PALM pathologic myopia challenge)",
+  "revision": "a4d419718fce4e768dcefc793ec9bb11e4480aea",
+  "terms": "CC0"
+}

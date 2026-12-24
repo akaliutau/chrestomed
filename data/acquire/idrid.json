@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "MedOtter/IDRiD",
+  "key": "idrid",
+  "mode": "auto",
+  "name": "IDRiD (lesion segmentation set)",
+  "revision": "ef42758f47852cdd7492bbf092cd6d6fccedabe8",
+  "terms": "CC BY 4.0"
+}

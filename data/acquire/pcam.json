@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "1aurent/PatchCamelyon",
+  "key": "pcam",
+  "mode": "auto",
+  "name": "PatchCamelyon (PCam), lymph node patches",
+  "revision": "e4bd149e7a868a9d811fdd9f9a9fb78c05c104ab",
+  "terms": "CC0"
+}

@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "chehablab/PBC",
+  "key": "pbc",
+  "mode": "auto",
+  "name": "PBC (peripheral blood cells, Hospital Clinic Barcelona)",
+  "revision": "e67b697e8946b83d5afd99e701240138c8cf5421",
+  "terms": "CC BY 4.0"
+}

@@ -1,0 +1,15 @@
+{
+  "host": "data.broadinstitute.org",
+  "id": "BBBC039",
+  "key": "bbbc039",
+  "mode": "auto",
+  "name": "BBBC039v1, Broad Bioimage Benchmark Collection (fluorescence nuclei fields)",
+  "revision": "v1",
+  "sha256": {
+    "images.zip": "6f30a5d4fe38c928ded972704f085975f8dc0d65d9aa366df00e5a9d449fddd7"
+  },
+  "terms": "CC0",
+  "urls": {
+    "images.zip": "https://data.broadinstitute.org/bbbc/BBBC039/images.zip"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "San-D/Kvasir_V2",
+  "key": "kvasir_v2",
+  "mode": "auto",
+  "name": "Kvasir v2 (gastrointestinal endoscopy)",
+  "revision": "13644712602b6d08a949e8dd1cb9c6ad18bb48bf",
+  "terms": "Research and educational use (Kvasir terms)"
+}

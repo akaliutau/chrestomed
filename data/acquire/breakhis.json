@@ -1,0 +1,15 @@
+{
+  "host": "www.inf.ufpr.br",
+  "id": "BreaKHis_v1",
+  "key": "breakhis",
+  "mode": "auto",
+  "name": "BreaKHis, Breast Cancer Histopathological Database",
+  "revision": "BreaKHis_v1.tar.gz, 4,273,561,758 bytes",
+  "sha256": {
+    "BreaKHis_v1.tar.gz": "d118014cf8a58f6d1fc4571e55efb523c932c85cfba2fb05627e455fc40bd640"
+  },
+  "terms": "Non-commercial research use with attribution (publisher statement)",
+  "urls": {
+    "BreaKHis_v1.tar.gz": "https://www.inf.ufpr.br/vri/databases/BreaKHis_v1.tar.gz"
+  }
+}

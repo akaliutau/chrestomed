@@ -1,0 +1,10 @@
+{
+  "host": "huggingface",
+  "id": "nct-tso/dsad",
+  "key": "dsad_box",
+  "mode": "auto",
+  "name": "Dresden Surgical Anatomy Dataset (DSAD), single_organ subset (box detection requests)",
+  "place": "dsad",
+  "revision": "010f843e7231420408ab2c878eb46c8df70f390d",
+  "terms": "CC BY 4.0"
+}

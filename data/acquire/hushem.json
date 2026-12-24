@@ -1,0 +1,12 @@
+{
+  "host": "kaggle",
+  "id": "orvile/hushem-dataset",
+  "key": "hushem",
+  "mode": "auto",
+  "name": "HuSHeM (Human Sperm Head Morphology)",
+  "revision": "3",
+  "terms": "CC BY-SA 4.0",
+  "urls": {
+    "archive.zip": "https://www.kaggle.com/api/v1/datasets/download/orvile/hushem-dataset?datasetVersionNumber=3"
+  }
+}

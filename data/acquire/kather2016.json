@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "1aurent/Kather-texture-2016",
+  "key": "kather2016",
+  "mode": "auto",
+  "name": "Kather-texture-2016 (colorectal histology textures)",
+  "revision": "a84c9fdef255a5278b1c639aea095415bf8c15fa",
+  "terms": "CC BY 4.0"
+}

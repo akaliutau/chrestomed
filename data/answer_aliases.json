@@ -1,0 +1,710 @@
+[
+[
+"Amorphous sperm",
+"amorphous sperm head"
+],
+[
+"Benign Colonic Tissues",
+"benign colon tissue"
+],
+[
+"Benign Lung Tissues",
+"benign lung tissue"
+],
+[
+"Blur fundus with suspected proliferative diabetic retinopathy",
+"blurred fundus with suspected proliferative diabetic retinopathy"
+],
+[
+"Blur fundus without proliferative diabetic retinopathy",
+"blurred fundus without proliferative diabetic retinopathy"
+],
+[
+"Brain MRI Image that are non-tumorous",
+"no tumor"
+],
+[
+"Brain MRI Image that are tumorous",
+"tumor"
+],
+[
+"Colon Adenocarcinomas",
+"colon adenocarcinoma"
+],
+[
+"Grade 0 (Healthy knee image)",
+"grade 0 (healthy)"
+],
+[
+"Lung Adenocarcinomas",
+"lung adenocarcinoma"
+],
+[
+"Mild NPDR",
+"level 1 diabetic retinopathy",
+"mild diabetic retinopathy"
+],
+[
+"Moderate NPDR",
+"level 2 diabetic retinopathy",
+"moderate diabetic retinopathy"
+],
+[
+"NORMAL",
+"Normal Chest X-Ray",
+"normal"
+],
+[
+"No DR",
+"level 0 diabetic retinopathy",
+"no diabetic retinopathy"
+],
+[
+"Normal mammography scans",
+"normal"
+],
+[
+"Normal sperm",
+"normal sperm head"
+],
+[
+"NuMem",
+"nuclear membrane"
+],
+[
+"PDR",
+"level 4 diabetic retinopathy",
+"proliferative diabetic retinopathy"
+],
+[
+"PNEUMONIA",
+"pneumonia"
+],
+[
+"Pyriform sperm",
+"pyriform sperm head"
+],
+[
+"Severe NPDR",
+"level 3 diabetic retinopathy",
+"severe diabetic retinopathy"
+],
+[
+"Tapered sperm",
+"tapered sperm head"
+],
+[
+"VKH disease",
+"Vogt-Koyanagi-Harada disease"
+],
+[
+"abdomen abnormal entire organ",
+"abnormal entire organ"
+],
+[
+"abdomen adrenal pathology",
+"adrenal pathology"
+],
+[
+"abdomen arterial pathology",
+"arterial pathology"
+],
+[
+"abdomen ascites",
+"ascites"
+],
+[
+"abdomen biliary dilatation",
+"biliary dilatation"
+],
+[
+"abdomen bladder pathology",
+"bladder pathology"
+],
+[
+"abdomen bowel abnormality",
+"bowel abnormality"
+],
+[
+"abdomen bowel inflammation",
+"bowel inflammation"
+],
+[
+"abdomen bowel mass",
+"bowel mass"
+],
+[
+"abdomen degenerative changes",
+"degenerative changes"
+],
+[
+"abdomen dilated urinary tract",
+"dilated urinary tract"
+],
+[
+"abdomen enlarged organ",
+"enlarged organ"
+],
+[
+"abdomen fat containing tumor",
+"fat containing tumor"
+],
+[
+"abdomen gallbladder pathology",
+"gallbladder pathology"
+],
+[
+"abdomen gallstone",
+"gallstone"
+],
+[
+"abdomen intraperitoneal mass",
+"intraperitoneal mass"
+],
+[
+"abdomen liver disease",
+"diffuse liver disease"
+],
+[
+"abdomen liver disease",
+"liver disease"
+],
+[
+"abdomen liver lesion",
+"liver lesion"
+],
+[
+"abdomen marrow abnormality",
+"marrow abnormality"
+],
+[
+"abdomen osseous neoplasm",
+"osseous neoplasm"
+],
+[
+"abdomen ovarian pathology",
+"ovarian pathology"
+],
+[
+"abdomen pancreatic lesion",
+"pancreatic lesion"
+],
+[
+"abdomen post operation",
+"post operation"
+],
+[
+"abdomen prostate lesion",
+"prostate lesion"
+],
+[
+"abdomen renal lesion",
+"renal lesion"
+],
+[
+"abdomen soft tissue collection",
+"soft tissue collection"
+],
+[
+"abdomen soft tissue mass",
+"soft tissue mass"
+],
+[
+"abdomen splenic lesion",
+"splenic lesion"
+],
+[
+"abdomen urolithiasis",
+"urolithiasis"
+],
+[
+"abdomen uterine pathology",
+"uterine pathology"
+],
+[
+"abductor pathology",
+"hip abductor pathology"
+],
+[
+"abnormal acrosome",
+"abnormal sperm acrosome"
+],
+[
+"abnormal head",
+"abnormal sperm head"
+],
+[
+"abnormal sperm vacuole",
+"abnormal vacuole"
+],
+[
+"achilles pathology",
+"ankle foot achilles pathology",
+"ankle or foot achilles pathology"
+],
+[
+"acromioclavicular joint osteoarthritis",
+"shoulder acromioclavicular joint osteoarthritis"
+],
+[
+"acute infarct",
+"brain acute infarct"
+],
+[
+"airspace opacity",
+"lung airspace opacity"
+],
+[
+"ankle foot anterior talofibular ligament pathology",
+"ankle or foot anterior talofibular ligament pathology",
+"anterior talofibular ligament pathology"
+],
+[
+"ankle foot bone inflammation",
+"ankle or foot bone inflammation",
+"bone inflammation"
+],
+[
+"ankle foot calcaneofibular ligament pathology",
+"ankle or foot calcaneofibular ligament pathology",
+"calcaneofibular ligament pathology"
+],
+[
+"ankle foot chondral abnormality",
+"ankle or foot chondral abnormality",
+"chondral abnormality"
+],
+[
+"ankle foot coalition",
+"ankle or foot coalition",
+"coalition"
+],
+[
+"ankle foot deltoid pathology",
+"ankle or foot deltoid pathology",
+"deltoid pathology"
+],
+[
+"ankle foot extensor pathology",
+"ankle or foot extensor pathology",
+"extensor pathology"
+],
+[
+"ankle foot fat containing tumor",
+"ankle or foot fat containing tumor",
+"fat containing tumor"
+],
+[
+"ankle foot flexor pathology",
+"ankle or foot flexor pathology",
+"flexor pathology"
+],
+[
+"ankle foot hematoma",
+"ankle or foot hematoma",
+"hematoma"
+],
+[
+"ankle foot intra-articular mass",
+"ankle or foot intra-articular mass",
+"intra-articular mass"
+],
+[
+"ankle foot lisfranc pathology",
+"ankle or foot lisfranc pathology",
+"lisfranc pathology"
+],
+[
+"ankle foot normal",
+"ankle or foot normal"
+],
+[
+"ankle foot osseous disruption",
+"ankle or foot osseous disruption",
+"osseous disruption"
+],
+[
+"ankle foot osseous neoplasm",
+"ankle or foot osseous neoplasm",
+"osseous neoplasm"
+],
+[
+"ankle foot peroneal pathology",
+"ankle or foot peroneal pathology",
+"peroneal pathology"
+],
+[
+"ankle foot plantar fascia pathology",
+"ankle or foot plantar fascia pathology",
+"plantar fascia pathology"
+],
+[
+"ankle foot plantar plate tear",
+"ankle or foot plantar plate tear",
+"plantar plate tear"
+],
+[
+"ankle foot post operation",
+"ankle or foot post operation",
+"post operation"
+],
+[
+"ankle foot soft tissue edema",
+"ankle or foot soft tissue edema",
+"soft tissue edema"
+],
+[
+"ankle foot soft tissue fluid",
+"ankle or foot soft tissue fluid",
+"soft tissue fluid"
+],
+[
+"ankle foot soft tissue mass",
+"ankle or foot soft tissue mass",
+"soft tissue mass"
+],
+[
+"ankle foot spring ligament injury",
+"ankle or foot spring ligament injury",
+"spring ligament injury"
+],
+[
+"ankle foot syndesmosis pathology",
+"ankle or foot syndesmosis pathology",
+"syndesmosis pathology"
+],
+[
+"anterior cruciate ligament pathology",
+"knee anterior cruciate ligament pathology"
+],
+[
+"arteriovenous anomaly",
+"brain arteriovenous anomaly"
+],
+[
+"biceps pathology",
+"shoulder biceps pathology"
+],
+[
+"bone fracture",
+"fracture"
+],
+[
+"bone inflammation",
+"knee bone inflammation"
+],
+[
+"brain chronic infarct",
+"chronic infarct"
+],
+[
+"brain edema",
+"edema"
+],
+[
+"brain extra-axial mass",
+"extra-axial mass"
+],
+[
+"brain focal flair hyperintensity",
+"focal flair hyperintensity"
+],
+[
+"brain intra-axial mass",
+"intra-axial mass"
+],
+[
+"brain pituitary lesion",
+"pituitary lesion"
+],
+[
+"brain white matter changes",
+"white matter changes"
+],
+[
+"bronchiectasis",
+"lung bronchiectasis"
+],
+[
+"calcific tendinosis",
+"shoulder calcific tendinosis"
+],
+[
+"calcification",
+"lung calcification",
+"pulmonary calcification"
+],
+[
+"capsular pathology",
+"hip capsular pathology"
+],
+[
+"chondral abnormality",
+"knee chondral abnormality"
+],
+[
+"chondral pathology",
+"hip chondral pathology"
+],
+[
+"complex stroma",
+"complex stroma (with single tumor or immune cells)"
+],
+[
+"consolidation",
+"lung consolidation"
+],
+[
+"cord pathology",
+"spine cord pathology"
+],
+[
+"cystic lesions",
+"spine cystic lesions"
+],
+[
+"debris",
+"debris and mucus"
+],
+[
+"diabetic retinopathy grade 1",
+"level 1 diabetic retinopathy"
+],
+[
+"diabetic retinopathy grade 2",
+"level 2 diabetic retinopathy"
+],
+[
+"diabetic retinopathy grade 3",
+"level 3 diabetic retinopathy"
+],
+[
+"diffuse nodule",
+"diffuse pulmonary nodule"
+],
+[
+"disc pathology",
+"spine disc pathology"
+],
+[
+"dural or epidural abnormality",
+"spine dural or epidural abnormality"
+],
+[
+"effusion",
+"pleural effusion"
+],
+[
+"facet arthropathy",
+"spine facet arthropathy"
+],
+[
+"fibrosis",
+"pulmonary fibrosis"
+],
+[
+"fibular collateral ligament pathology",
+"knee fibular collateral ligament pathology"
+],
+[
+"foraminal pathology",
+"spine foraminal pathology"
+],
+[
+"fracture",
+"knee fracture"
+],
+[
+"glenohumeral joint osteoarthritis",
+"shoulder glenohumeral joint osteoarthritis"
+],
+[
+"haemorrhages",
+"retinal hemorrhages"
+],
+[
+"hamstring pathology",
+"hip hamstring pathology"
+],
+[
+"hard exudates",
+"retinal hard exudates"
+],
+[
+"hematoma",
+"hip hematoma"
+],
+[
+"hematoma",
+"knee hematoma"
+],
+[
+"hip labral pathology",
+"labral pathology"
+],
+[
+"hip marrow inflammation",
+"marrow inflammation"
+],
+[
+"hip osseous disruption",
+"osseous disruption"
+],
+[
+"hip osseous lesion",
+"osseous lesion"
+],
+[
+"hip post operation",
+"post operation"
+],
+[
+"hip soft tissue edema",
+"soft tissue edema"
+],
+[
+"hip soft tissue fluid",
+"soft tissue fluid"
+],
+[
+"hip soft tissue mass",
+"soft tissue mass"
+],
+[
+"infraspinatus pathology",
+"shoulder infraspinatus pathology"
+],
+[
+"interstitial lung disease",
+"lung interstitial lung disease"
+],
+[
+"intra-articular mass",
+"knee intra-articular mass"
+],
+[
+"knee medial collateral ligament pathology",
+"medial collateral ligament pathology"
+],
+[
+"knee meniscal abnormality",
+"meniscal abnormality"
+],
+[
+"knee muscle strain",
+"muscle strain"
+],
+[
+"knee patella pathology",
+"patella pathology"
+],
+[
+"knee post operative anterior cruciate ligament",
+"post operative anterior cruciate ligament"
+],
+[
+"knee posterior cruciate ligament pathology",
+"posterior cruciate ligament pathology"
+],
+[
+"knee quadriceps pathology",
+"quadriceps pathology"
+],
+[
+"knee soft tissue edema",
+"soft tissue edema"
+],
+[
+"knee soft tissue fluid collection",
+"soft tissue fluid collection"
+],
+[
+"knee soft tissue mass",
+"soft tissue mass"
+],
+[
+"labral pathology",
+"shoulder labral pathology"
+],
+[
+"lung nodule",
+"nodule"
+],
+[
+"lung nodule",
+"nodule",
+"pulmonary nodule"
+],
+[
+"lung parenchymal destruction",
+"parenchymal destruction"
+],
+[
+"lung squamous cell carcinoma",
+"lung squamous cell carcinomas"
+],
+[
+"marrow inflammation",
+"shoulder marrow inflammation"
+],
+[
+"mass",
+"pulmonary mass"
+],
+[
+"mucosal glands",
+"normal mucosal glands"
+],
+[
+"normal acrosome",
+"normal sperm acrosome"
+],
+[
+"normal head",
+"normal sperm head"
+],
+[
+"normal pylorus",
+"pylorus"
+],
+[
+"normal sperm vacuole",
+"normal vacuole"
+],
+[
+"osseous abnormality",
+"spine osseous abnormality"
+],
+[
+"osseous lesion",
+"shoulder osseous lesion"
+],
+[
+"post operation",
+"shoulder post operation"
+],
+[
+"retinal soft exudates",
+"soft exudates"
+],
+[
+"scoliosis",
+"spine scoliosis"
+],
+[
+"shoulder soft tissue edema",
+"soft tissue edema"
+],
+[
+"shoulder soft tissue fluid",
+"soft tissue fluid"
+],
+[
+"shoulder subscapularis pathology",
+"subscapularis pathology"
+],
+[
+"shoulder supraspinatus pathology",
+"supraspinatus pathology"
+]
+]

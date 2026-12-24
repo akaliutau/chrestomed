@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "1aurent/NCT-CRC-HE",
+  "key": "nct_crc",
+  "mode": "auto",
+  "name": "NCT-CRC-HE (NCT-CRC-HE-100K and CRC-VAL-HE-7K)",
+  "revision": "97765ecb14bf11ce7bb8779a1097d187844a67cb",
+  "terms": "CC BY 4.0"
+}

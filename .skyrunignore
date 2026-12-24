@@ -1,0 +1,14 @@
+# what a GPU job does not need: everything under work except the prepared images and the public requests
+/work/*
+!/work/images/
+!/work/public/
+/outputs/
+/runs/
+/tests/
+/docs/
+/data/origins/
+/data/acquire/
+__pycache__/
+*.pyc
+.env
+.env.*

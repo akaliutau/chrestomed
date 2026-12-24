@@ -1,0 +1,12 @@
+{
+  "host": "kaggle",
+  "id": "linchundan/fundusimage1000",
+  "key": "jsiec",
+  "mode": "auto",
+  "name": "JSIEC 1000 fundus images, 39 classes",
+  "revision": "4",
+  "terms": "Open Database License; contents under Database Contents License 1.0",
+  "urls": {
+    "archive.zip": "https://www.kaggle.com/api/v1/datasets/download/linchundan/fundusimage1000?datasetVersionNumber=4"
+  }
+}

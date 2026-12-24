@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "eyenpi/mhsma",
+  "key": "mhsma",
+  "mode": "auto",
+  "name": "MHSMA (Modified Human Sperm Morphology Analysis)",
+  "revision": "a7a41a8c357f93b922478515da08b96a88631fee",
+  "terms": "CC BY-SA 4.0"
+}

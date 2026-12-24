@@ -1,0 +1,6 @@
+Pillow==12.3.0
+huggingface-hub==0.36.0
+numpy>=2.0
+tqdm>=4.66
+PyYAML>=6
+pyarrow==26.0.1

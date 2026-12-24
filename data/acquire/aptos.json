@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "bumbledeep/aptos",
+  "key": "aptos",
+  "mode": "auto",
+  "name": "APTOS 2019 Blindness Detection, labelled training set",
+  "revision": "f7c39edf349fc59b86a71b593bc74dc444f52279",
+  "terms": "APTOS 2019 competition rules"
+}

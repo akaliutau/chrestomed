@@ -1,0 +1,15 @@
+{
+  "host": "zenodo",
+  "id": "3904280",
+  "key": "fetal_planes",
+  "mode": "auto",
+  "name": "FETAL_PLANES_DB (maternal-fetal ultrasound standard planes)",
+  "revision": "FETAL_PLANES_ZENODO.zip, 2,088,522,169 bytes",
+  "steps": [
+    "With --remote the 40 needed members are read by byte range and the 2.1 GB archive is not downloaded."
+  ],
+  "terms": "CC BY 4.0",
+  "urls": {
+    "FETAL_PLANES_ZENODO.zip": "https://zenodo.org/records/3904280/files/FETAL_PLANES_ZENODO.zip"
+  }
+}

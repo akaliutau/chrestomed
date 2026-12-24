@@ -1,0 +1,49 @@
+{
+  "name": "ChrestoMed-VL-2B",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "base_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "parameters": 2127532032,
+  "parameter_cap": 4660000000,
+  "panel": {
+    "records": "data/panel/records.jsonl.gz",
+    "receipt": "data/panel/panel.json",
+    "sha256": "48e0484048e60b70ca10c42412a9a01efe1164127ca94227809f90cebf8d629b",
+    "fit_requests": 109224,
+    "held_requests": 686
+  },
+  "fit": {
+    "trainable": "low-rank adapters on the language model; vision tower and all other weights frozen",
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0,
+    "warmup_updates": 20,
+    "schedule": "cosine to zero",
+    "clip_norm": 1.0,
+    "batch": 8,
+    "micro_batch": 4,
+    "updates": 13653,
+    "passes": 1,
+    "precision": "float16 weights, autocast with gradient scaling",
+    "checkpoint_every": 250,
+    "held_new_tokens": [128, 160],
+    "held_batch": 32
+  },
+  "public": {
+    "repo": "mmbu/mmbu-public",
+    "revision": "cf3445ebef3544cb974ee48926554502da9efa38",
+    "questions": 3107,
+    "batch": 32,
+    "max_new_tokens": 512
+  },
+  "release": {
+    "dtype": "float16",
+    "max_new_tokens": 4096,
+    "max_model_len": 16384,
+    "license": "cc-by-nc-sa-4.0"
+  },
+  "seeds": [1, 4]
+}

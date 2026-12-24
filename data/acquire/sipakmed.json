@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "rjaditya/sipakmed-dataset",
+  "key": "sipakmed",
+  "mode": "auto",
+  "name": "SIPaKMeD (cervical cells in Pap smear images)",
+  "revision": "410caaa75bcbe9ee25c68df7ab3e82a985eba180",
+  "terms": "Experimental use with citation (authors' statement)"
+}

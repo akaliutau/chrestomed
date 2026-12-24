@@ -1,0 +1,9 @@
+{
+  "host": "huggingface",
+  "id": "MedOtter/ChestX-Det",
+  "key": "chestxdet",
+  "mode": "auto",
+  "name": "ChestX-Det (annotations on NIH ChestX-ray14 films)",
+  "revision": "ea938d6920289b0662812885d718420e981267b6",
+  "terms": "Apache-2.0 annotations on CC0 NIH images"
+}
