@@ -1,0 +1,46 @@
+# Launch settings of the default-runner check under SkyRun: the packaged folder served by vLLM.
+# It has its own environment (requirements-vllm.txt) and shares the volumes of skyrun.toml, so it
+# reads the merged folder that the fit job left under /cache/chrestomed.
+#
+#     skyrun --config skyrun-vllm.toml --dry-run
+#     skyrun --config skyrun-vllm.toml
+#
+# For another checkpoint replace seed1 in the command, on the command line after `--`.
+
+provider = "modal"
+
+[run]
+app_name = "chrestomed"    # same name as in skyrun.toml: the volumes are named after it
+gpu = "L4"
+cpu = 4
+memory_mib = 16384
+timeout_seconds = 7200     # packaging and both public passes took 8 minutes on one L4
+shutdown_grace_seconds = 90
+
+[modal]
+secrets = ["hugging-face"]           # HF_TOKEN and CHRESTOMED_CACHE, as in skyrun.toml
+
+[image]
+python_version = "3.12"
+requirements = "requirements-vllm.txt"
+apt_packages = ["build-essential"]   # vLLM compiles kernels when the engine starts and needs a C compiler
+
+[environment]
+TOKENIZERS_PARALLELISM = "false"
+PYTORCH_CUDA_ALLOC_CONF = "expandable_segments:True"
+OPENBLAS_NUM_THREADS = "1"
+CUBLAS_WORKSPACE_CONFIG = ":4096:8"
+
+[sync]
+project_dir = "."
+ignore_file = ".skyrunignore"
+output_dirs = ["outputs"]
+local_dir = "runs"
+max_upload_files = 200
+max_upload_mib = 64
+
+[workload]
+terminal = false
+# Only the public requests are downloaded. The merged folder is packaged onto the container's own
+# disk first, as the fit job packaged it.
+command = ["sh", "-c", "python -m chrestomed cache pull --public-only && python -m chrestomed export package --folder /cache/chrestomed/seed1/merged --out /tmp/release && python -m chrestomed serve --folder /tmp/release --out outputs/seed1/vllm"]

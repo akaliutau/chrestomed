@@ -1,0 +1,2 @@
+# The judged scores (`python -m chrestomed judge --send`), on top of requirements.txt.
+anthropic==2.25.0

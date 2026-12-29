@@ -30,6 +30,7 @@ The public MMBU development set is used for evaluation and for choosing between 
 | `chrestomed/recipes/` | The preparations, one function per kind of prepared image |
 | `data/answer_aliases.json` | Label names the local matcher treats as equal |
 | `chrestomed/` | The pipeline, one module per stage |
+| `skyrun.toml`, `skyrun-vllm.toml` | Launch settings of the GPU stages on rented compute: GPU type, timeout, environment variables, what is uploaded |
 | `tests/` | Fast checks that the frozen files agree with each other and with the code |
 
 ## Pipeline
@@ -65,14 +66,14 @@ python -m chrestomed panel verify --images work/images
 
 `build` applies to each image the preparation recorded for it in `data/origins/`: decode, resize, draw the annotation, encode. A file is written only if its SHA-256 equals its name in the manifest, so the outcome is the exact training image or a reported failure, never a near copy. The bytes of a JPEG depend on the encoder: install the pinned `Pillow` wheel from PyPI, which carries its own JPEG library. `verify` passes only when all 42,244 images are present and unchanged.
 
-*Cache.* A finished image folder can be kept in a private dataset repository and restored from it without the sources:
+*Cache.* A finished image folder can be kept in a private dataset repository and restored from it without the sources. A GPU job on rented compute downloads its inputs from the same repository:
 
 ```bash
-python -m chrestomed cache push --repo <owner/name> --images work/images --send
-python -m chrestomed cache pull --repo <owner/name> --images work/images
+python -m chrestomed cache push --repo <owner/name> --send     # the images, and the public requests of step 2 once they are staged
+python -m chrestomed cache pull --repo <owner/name>            # restores work/images and work/public, every file checked by its hash
 ```
 
-`push` creates the repository as private and refuses one that is not. The terms of the sources apply to the cache as they do to the originals: keep it for your own use.
+`push` creates the repository as private and refuses one that is not. It writes with the token in `HF_RW_TOKEN`; `pull` reads with `HF_TOKEN`. The repository can be named once in the environment variable `CHRESTOMED_CACHE` instead of `--repo`. The terms of the sources apply to the cache as they do to the originals: keep it for your own use.
 
 An image folder obtained in another way is checked into place with `panel collect --from <folder> --images work/images`, which finds files by content hash and reports what is missing by source.
 
@@ -119,6 +120,44 @@ python -m chrestomed release card   work/runs/seed1/release --run work/runs/seed
 python -m chrestomed release upload work/runs/seed1/release --repo <owner/name>
 ```
 
+### Running the GPU stages with SkyRun
+
+The GPU stages are ordinary commands and run on any machine with one 24 GB GPU. `skyrun.toml` and `skyrun-vllm.toml` hold the launch settings we used, for [SkyRun](https://github.com/akaliutau/skyrun): it uploads the project, runs one command on rented compute and downloads what the command wrote. The training settings are not in these files; they stay in `configs/chrestomed-vl-2b.json`.
+
+A job receives only the code and the manifest (43 files, 13 MB). It downloads the images and the public requests itself from your private dataset repository, so push them there once, after steps 1 and 2, and give the job a token that can read the repository:
+
+```bash
+python -m chrestomed cache push --repo <owner/name> --send
+pip install "skyrun[modal]" && modal setup                                        # once; the files default to Modal
+modal secret create hugging-face HF_TOKEN=<token> CHRESTOMED_CACHE=<owner/name>   # what the job reads
+skyrun --dry-run                                                                   # prints what would be uploaded and contacts no provider
+```
+
+The images do not travel with the code. A job pulls the 45 packed files from the Hub and checks every image in about half a minute, while the same images uploaded as 45,000 single files to a Modal volume were read back at 150 ms each, about two hours before training could start.
+
+```bash
+# a trial of 20 updates: checks the download, the images and the environment before the long job (2 minutes)
+skyrun --timeout 1800 -- sh -c "python -m chrestomed cache pull && python -m chrestomed run --name trial --seed 1 --stop-after 20 --out outputs --store /cache/chrestomed"
+
+# step 3 for seed 1 (the default command of skyrun.toml): 6.1 hours on one L4
+skyrun
+
+# the one-request check on the merged folder of that job: 4.5 to 6.5 hours
+skyrun --timeout 28800 -- sh -c "python -m chrestomed cache pull --public-only && python -m chrestomed export package --folder /cache/chrestomed/seed1/merged --out /tmp/release && python -m chrestomed export single --folder /tmp/release --out outputs/seed1/single"
+
+# step 4, the default runner, in its own environment: minutes
+skyrun --config skyrun-vllm.toml
+```
+
+For another seed give the whole command after `--` with its own `--name` and `--seed`. `--store /cache/chrestomed` keeps the training checkpoint and the merged folder on a volume that outlives the job: the same command started again resumes an interrupted fit, and the two later jobs read the merged folder from there. Each job downloads its files to `runs/<run id>/outputs/`; put them into one run folder for steps 5 and 6:
+
+```bash
+mkdir -p work/runs && cp -r runs/<fit run>/outputs/seed1 work/runs/
+cp -r runs/<single run>/outputs/seed1/single runs/<vllm run>/outputs/seed1/vllm work/runs/seed1/
+```
+
+The released checkpoints were trained with these settings on rented single-GPU instances (one L4, one A6000) reached through SkyRun's `brev` provider, with the images uploaded to the instance together with the code; `skyrun.toml` names the lines to change for such an instance. On Modal the trial above was run and trains at the same speed (1.40 seconds per update on an L4, against 1.38); a complete fit and the later checks have not been run there. A fit is seeded, but two fits of one seed on different hardware are not expected to give identical weights; the table under Scores shows how far fits of different seeds lie apart.
+
 ## What is checked along the way
 
 - The manifest and every image are verified by SHA-256 before training.
@@ -130,7 +169,7 @@ python -m chrestomed release upload work/runs/seed1/release --repo <owner/name>
 
 ## Scores
 
-Local scores on the 3,107 questions of the public development set are written to `work/reports/` by `evaluate`. The local matcher accepts the reference answer or a listed equivalent label name, equal integers for counts and boxes at IoU 0.5. The challenge grades text answers with a judge model that also accepts answers this matcher rejects, so local scores are a lower-bound proxy and not official results.
+Local scores on the 3,107 questions of the public development set are written to `work/reports/` by `evaluate`. The local matcher accepts the reference answer or a listed equivalent label name, equal integers for counts and boxes at IoU 0.5. The challenge grades text answers with a judge model that also accepts answers this matcher rejects, so local scores are a lower-bound proxy and not official results. The judged scores of the released checkpoints are in the next section.
 
 Four fits of the frozen configuration were trained; they differ only in the seed.
 
@@ -144,6 +183,37 @@ Four fits of the frozen configuration were trained; they differ only in the seed
 | Untouched base | 271 | 26.9% | 0.1336 | 121 | 0 | |
 
 The released checkpoints were chosen on these public scores by a rule written down before seeds 3 and 4 were scored: a checkpoint is valid with metadata of at least 74.5%, at least 24 detections, at least 210 of the 219 box questions answered in box form, held controls of at least 45% and a merged folder that repeats the scored answers; valid checkpoints are ranked by local Track 3. The two released checkpoints are therefore the best two of four on the set that selected them, and an unselected fit is expected near the mean. Seed 4 and seed 1 differ by 21 hits, and the 95% interval of their paired difference includes zero.
+
+## Judged scores under the published protocol
+
+The card of the public development set states how answers are scored. Boxes are compared with the reference boxes at IoU 0.5. Every other answer is graded by a judge model, `claude-sonnet-5`, with a fixed prompt that receives the label set of the question, the question, the reference answer and the model answer; an answer earns credit when the judge's line ends in `[RESULT] 1`. The `judge` stage applies this to the replies of a checkpoint. `chrestomed/judge.py` quotes the prompt and compares it with the card of the pinned release before any request.
+
+Three points of the protocol are not fixed by the card, and the stage handles them as follows.
+
+- **Committed answer.** The last JSON object of a reply is scored after thinking blocks and code fences are removed, and a reply without one earns nothing, as the submission guide describes. `--raw-fallback` grades the raw reply in that case, as the card describes. Both released checkpoints commit an answer to every question, so the two rules give the same score for them.
+- **Metadata.** The judge of the metadata pass is not published. `C` is scored by the local matcher and is a lower bound of the official value.
+- **Judge settings.** The card names the model and the prompt. The stage sends the prompt as the only turn, with low effort and room for one line.
+
+The judge receives text only: no image, rationale, metadata reply or question identifier is sent. Grades are kept in `work/judged/grades.jsonl` under the SHA-256 of the filled prompt. An answer that two checkpoints give to the same question is graded once, an interrupted run continues where it stopped, and a finished run is scored again without a request.
+
+```bash
+pip install -r requirements-judge.txt
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+
+# Replies under the default runner (GPU, requirements-vllm.txt). A checkpoint is served from a folder
+# or from its repository at one commit; --base serves the untouched base model.
+python -m chrestomed serve --base --out work/runs/base/vllm
+python -m chrestomed serve --repo <owner/name> --revision <40-character commit> --out work/runs/seed4/hub
+
+# Judged scores (local machine). Without --send the command only counts the requests and estimates their cost.
+python -m chrestomed judge work/runs/base/vllm --name base
+python -m chrestomed judge work/runs/base/vllm --name base --send
+python -m chrestomed judge work/runs/seed4/hub --name seed4 --base base --send
+```
+
+Under SkyRun the two `serve` commands replace the default command of `skyrun-vllm.toml` after `--`, each preceded by `python -m chrestomed cache pull --public-only`. A private model repository needs a token that can read it in the job's `HF_TOKEN`.
+
+`work/reports/<name>-judged.json` holds `T`, `C`, `S`, the Track 3 value, their 95% intervals over question wordings, the hits per task family and modality next to those of the local matcher, the number of answers without a committed answer or without a verdict, the judge settings, and the commit and file hashes of the served checkpoint. With `--base` it also holds the Track 2 value, `S × (T − T_base)`, with the judged `T_base` of the untouched base served by the same runner. Grading one checkpoint takes about 2,600 requests and 6 US dollars; a second checkpoint of the same recipe shares more than half of them.
 
 ## Limitations
 

@@ -1,7 +1,6 @@
-# what a GPU job does not need: everything under work except the prepared images and the public requests
-/work/*
-!/work/images/
-!/work/public/
+# a GPU job receives the code and the manifest only; it downloads the images and the public requests
+# from your private dataset repository (python -m chrestomed cache pull)
+/work/
 /outputs/
 /runs/
 /tests/

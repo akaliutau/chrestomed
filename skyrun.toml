@@ -1,0 +1,61 @@
+# Launch settings of the GPU stages under SkyRun (https://github.com/akaliutau/skyrun, `pip install "skyrun[modal]"`).
+#
+#     skyrun --dry-run        # list what would be uploaded (code and manifest only); contacts no provider
+#     skyrun                  # the default command below: seed 1, from the panel to a packaged checkpoint
+#
+# The training settings are not here: every stage reads configs/chrestomed-vl-2b.json. This file only
+# says where and how a stage is run. README.md, "Running the GPU stages with SkyRun", has the full sequence.
+
+provider = "modal"
+
+[run]
+app_name = "chrestomed"
+gpu = "L4"                 # 24 GB. The fit peaks at 13.6 GiB of GPU memory and 7.4 GiB of host memory.
+cpu = 4
+memory_mib = 16384
+timeout_seconds = 36000    # the job below took 6.1 hours on one L4; Modal ends a function after 24 hours
+shutdown_grace_seconds = 90
+
+[modal]
+# One Modal secret gives the job what it needs to download its inputs from your private dataset
+# repository: HF_TOKEN, a token that can read it, and CHRESTOMED_CACHE, its <owner/name>.
+#     modal secret create hugging-face HF_TOKEN=<token> CHRESTOMED_CACHE=<owner/name>
+secrets = ["hugging-face"]
+
+# The released checkpoints were trained on rented single-GPU instances (one L4, one A6000) with these
+# same settings. For such an instance set provider = "brev", name it here, give it the two variables
+# as Brev secrets, and replace /cache/chrestomed in the commands by a folder on its disk.
+# [brev]
+# instance = "<instance name>"
+# stop_after = "always"
+# secrets = { HF_TOKEN = "<secret name>", CHRESTOMED_CACHE = "<secret name>" }
+
+[image]
+python_version = "3.12"
+requirements = "requirements-gpu.txt"
+apt_packages = []
+
+# Our instances also had HF_HUB_OFFLINE = "1", with the base model and the images fetched beforehand.
+# It is left out here because a new container starts empty and downloads both.
+[environment]
+TOKENIZERS_PARALLELISM = "false"
+PYTORCH_CUDA_ALLOC_CONF = "expandable_segments:True"
+OPENBLAS_NUM_THREADS = "1"
+CUBLAS_WORKSPACE_CONFIG = ":4096:8"
+# CHRESTOMED_CACHE = "<owner/name>"   # here instead of in the secret, if you prefer
+
+[sync]
+project_dir = "."
+ignore_file = ".skyrunignore"   # uploads the code and the manifest (about 13 MB); nothing under work/
+output_dirs = ["outputs"]       # written by the job, downloaded to runs/<run id>/outputs
+local_dir = "runs"
+max_upload_files = 200
+max_upload_mib = 64
+
+[workload]
+terminal = false
+# `cache pull` downloads the packed images and public requests from the private dataset repository
+# and checks every file by its hash. --store keeps the training checkpoint and the merged folder on
+# the persistent cache volume, so that the same command resumes an interrupted fit and the two later
+# checks can read the merged folder.
+command = ["sh", "-c", "python -m chrestomed cache pull && python -m chrestomed run --name seed1 --seed 1 --out outputs --store /cache/chrestomed"]

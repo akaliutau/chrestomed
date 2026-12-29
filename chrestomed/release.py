@@ -7,10 +7,13 @@ roots   checks the folder against its merge manifest and writes the two files th
 card    writes the model card `README.md` from the same records and the source table.
 upload  creates a model repository, private unless `--public` is given, uploads the folder as one
         commit and compares the remote files with the local ones. Nothing is contacted without it.
+publish makes an uploaded private repository public without a new commit, so that the commit that
+        was evaluated is the commit that is submitted, and reads it back without a token.
 
     python -m chrestomed release roots  work/runs/seed1/release --run work/runs/seed1 --team <name> --track 3
     python -m chrestomed release card   work/runs/seed1/release --run work/runs/seed1 --model-name <name> --repo <owner/name>
     python -m chrestomed release upload work/runs/seed1/release --repo <owner/name> [--send] [--public]
+    python -m chrestomed release publish work/runs/seed1/release --repo <owner/name> --verify <commit> [--send]
 """
 
 import json
@@ -442,3 +445,24 @@ def upload(cfg, folder, repo, send=False, public=False, commit=None):
                                  commit_message=f"MMBU track {settings['track']} release")
         commit = done.oid
     return verify(api, repo, commit, local)
+
+
+def publish(cfg, folder, repo, commit, send=False):
+    """Make a private repository public at an unchanged commit. A dry run reads the repository and changes nothing."""
+    from huggingface_hub import HfApi
+
+    settings, local = checked(folder)
+    public_ready(cfg, folder, repo, settings)
+    api = HfApi(token=token())
+    before = verify(api, repo, commit, local)
+    if api.model_info(repo).sha != commit:
+        raise ValueError("The repository has a later commit than the one named")
+    if not send:
+        print("Dry run: the repository was read and not changed. Add --send to make it public.")
+        return before
+    if before["private"]:
+        api.update_repo_settings(repo, private=False, repo_type="model")
+    after = verify(HfApi(token=False), repo, commit, local)  # without a token, as the organizers download it
+    if not after["meets_hosting_rule"]:
+        raise ValueError("The repository is still private or gated")
+    return after
