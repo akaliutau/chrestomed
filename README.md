@@ -1,5 +1,6 @@
 # ChrestoMed
 
+![arXiv paper (TBA)](https://img.shields.io/badge/arXiv-TBA-B31B1B?logo=arxiv&logoColor=white)
 [![MMBU Tracks 2 and 3](https://img.shields.io/badge/MMBU-Tracks_2_%26_3-115FB6)][mmbu]
 [![Qwen3-VL-2B-Instruct](https://img.shields.io/badge/Qwen3--VL-2B_Instruct-635BCA?logo=huggingface&logoColor=white)][base]
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](docs/REPRODUCE.md#local-setup)
