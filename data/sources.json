@@ -92,7 +92,7 @@
     "families": [
       "metadata"
     ],
-    "split": "Fields are taken from the publisher's training and validation lists, with training and held fields on different plates. No field from the publisher's test list is used.",
+    "split": "All 17 fields in this manifest are in the publisher's training.txt list. The 37 requests use no validation or test fields.",
     "unit": "The plate on which the field of view was imaged (`plate-` followed by the plate number); some rows store the SHA-256 digest of this key instead.",
     "image_origin": "derived",
     "image_origin_note": "Rings are drawn around selected nuclei on the publisher's 696×520 field image, and the marked image is stored as a PNG.",

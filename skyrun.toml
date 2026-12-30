@@ -4,7 +4,7 @@
 #     skyrun                  # the default command below: seed 1, from the panel to a packaged checkpoint
 #
 # The training settings are not here: every stage reads configs/chrestomed-vl-2b.json. This file only
-# says where and how a stage is run. README.md, "Running the GPU stages with SkyRun", has the full sequence.
+# says where and how a stage is run. See "Running the GPU stages with SkyRun" in docs/REPRODUCE.md.
 
 provider = "modal"
 

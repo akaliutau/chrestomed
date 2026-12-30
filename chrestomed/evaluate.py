@@ -5,9 +5,8 @@ for boxes), strict hits (reference only), metadata accuracy, the Track 3 value w
 of the checkpoint, the same value with public questions reweighted to the private modality counts,
 and, when the replies of the untouched base are given, the Track 2 value.
 
-The challenge grades text answers with a judge model, which also accepts answers this matcher
-rejects. Local scores are therefore a lower-bound proxy for comparing checkpoints, not the official
-score.
+The challenge grades text answers with a judge model. The two methods can disagree in either
+direction. Local scores are a proxy for comparing checkpoints.
 
     python -m chrestomed evaluate work/runs/<name>/public --name <name> [--base work/runs/base/public]
     python -m chrestomed evaluate --compare <name> <other>

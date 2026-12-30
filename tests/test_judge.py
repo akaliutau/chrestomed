@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -146,3 +147,15 @@ def test_a_repository_is_served_only_at_a_full_commit():
     for revision in (None, "main", "c260329"):
         with pytest.raises(ValueError):
             serve.hub_folder("owner/name", revision)
+
+
+def test_judge_checks_exact_model_not_just_family():
+    reply = SimpleNamespace(model=judge.MODEL, content=[SimpleNamespace(type="text", text="[RESULT] 1")],
+                            stop_reason="end_turn", usage=SimpleNamespace(input_tokens=600, output_tokens=45))
+    client = SimpleNamespace(messages=SimpleNamespace(create=lambda **kwargs: reply))
+    assert judge.ask(client, "prompt")["verdict"] == 1
+    reply.model = judge.MODEL + "-20260901"
+    assert judge.ask(client, "prompt")["response_model"] == reply.model
+    reply.model = judge.MODEL + "-6"
+    with pytest.raises(ValueError, match="reply came from"):
+        judge.ask(client, "prompt")

@@ -4,3 +4,5 @@ numpy>=2.0
 tqdm>=4.66
 PyYAML>=6
 pyarrow==26.0.1
+modal==1.6.3
+skyrun

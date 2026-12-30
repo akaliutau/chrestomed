@@ -308,6 +308,8 @@ def cmd_judge(cfg, args):
     if pending and not args.send:
         return print("Dry run: nothing was contacted. Add --send to grade the answers.")
     if pending:
+        if not checked:
+            raise SystemExit("Fetch the pinned dataset card before sending judge requests.")
         if plan["estimated_cost_usd"] > args.budget:
             raise SystemExit(f"The estimate exceeds --budget {args.budget}")
         spent = judge.grade(pending, journal, args.budget, args.workers)
@@ -358,7 +360,10 @@ def cmd_release(cfg, args):
         private = receipt(cfg)["private_modality_counts"]
         _, ours = evaluate.score(run / "public", raw, cases, cfg, private)
         _, stock = evaluate.score(Path(args.base), raw, cases, cfg, private)
-        print(json.dumps(release.card(cfg, args.folder, manifest, args.model_name, args.repo, ours, stock, args.code), indent=2))
+        record = run / "record.json"
+        seed = json.loads(record.read_text())["seed"] if record.is_file() else None
+        print(json.dumps(release.card(cfg, args.folder, manifest, args.model_name, args.repo, ours, stock,
+                                      args.code, seed=seed), indent=2))
 
 
 def main(argv=None):

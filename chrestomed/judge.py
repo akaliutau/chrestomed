@@ -9,7 +9,7 @@ Pass 1, task accuracy T
 Pass 2, metadata C
     The judge of this pass is not published. C is scored by the local matcher (`scoring`): a field
     counts when its value equals a reference value after case and punctuation folding, and `unknown`
-    never counts. It is a lower bound of the official C and is reported as such.
+    never counts. This is a local estimate of C.
 
 The committed answer is read as the organizers describe: thinking blocks and code fences are removed,
 the last JSON object is scored, and a reply without one earns nothing. `--raw-fallback` applies the rule
@@ -211,10 +211,10 @@ def ask(client, text):
     """One grade: the judge prompt as the only user turn."""
     message = client.messages.create(model=MODEL, max_tokens=MAX_TOKENS, output_config={"effort": EFFORT},
                                      messages=[{"role": "user", "content": text}])
-    if not message.model.startswith(MODEL):
+    if not re.fullmatch(re.escape(MODEL) + r"(?:-\d{8})?", message.model):
         raise ValueError(f"The reply came from {message.model}")
     reply = "".join(block.text for block in message.content if block.type == "text")
-    return {"model": MODEL, "text": reply, "verdict": verdict(reply), "stop": message.stop_reason,
+    return {"model": MODEL, "response_model": message.model, "text": reply, "verdict": verdict(reply), "stop": message.stop_reason,
             "input_tokens": message.usage.input_tokens, "output_tokens": message.usage.output_tokens}
 
 

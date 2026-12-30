@@ -10,7 +10,7 @@ upload  creates a model repository, private unless `--public` is given, uploads 
 publish makes an uploaded private repository public without a new commit, so that the commit that
         was evaluated is the commit that is submitted, and reads it back without a token.
 
-    python -m chrestomed release roots  work/runs/seed1/release --run work/runs/seed1 --team <name> --track 3
+    python -m chrestomed release roots  work/runs/seed1/release --run work/runs/seed1 --team <name> --track 2
     python -m chrestomed release card   work/runs/seed1/release --run work/runs/seed1 --model-name <name> --repo <owner/name>
     python -m chrestomed release upload work/runs/seed1/release --repo <owner/name> [--send] [--public]
     python -m chrestomed release publish work/runs/seed1/release --repo <owner/name> --verify <commit> [--send]
@@ -19,6 +19,7 @@ publish makes an uploaded private repository public without a new commit, so tha
 import json
 import os
 import re
+import shutil
 import statistics
 from pathlib import Path
 
@@ -31,6 +32,7 @@ YAML_KEYS = ("team_name", "track", "dtype", "runner", "transformers_version", "m
              "model_impl", "chat_template", "enable_thinking", "max_new_tokens", "mm_processor_kwargs",
              "limit_mm_per_prompt", "tensor_parallel_size")
 ROOT_FILES = ("mmbu_eval.yaml", "MMBU_EVAL.md")
+LICENSE_FILES = ("LICENSE", "LICENSE-QWEN")
 LICENSE_NAME = "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)"
 FAMILIES = {"classification": "whole-image classification", "cls_from_det": "classification of a region marked by a box",
             "cls_from_seg": "classification of a region marked by an outline", "detection": "detection with a pixel box",
@@ -48,7 +50,7 @@ def roots(cfg, folder, manifest, single, reference, team, track, raw, cases, req
     """
     folder, single = Path(folder), Path(single)
     limit = cfg["release"]["max_new_tokens"]
-    generation, tokenizer = checked_folder(folder, manifest, ROOT_FILES)
+    generation, tokenizer = checked_folder(folder, manifest, ROOT_FILES + LICENSE_FILES)
     meta = json.loads((single / "public.json").read_text())
     if (meta["parameters"] != manifest["parameters"] or meta["autocast"] or "plain_call_error" in meta
             or meta["tokenizer_template_is_processor_template"] is not True
@@ -230,7 +232,7 @@ Exact replies of this checkpoint under the settings above. {stable}
 RUNS = {1: 0.40829, 2: 0.39761, 3: 0.39819, 4: 0.41336}
 
 
-def card(cfg, folder, manifest, name, repo, ours, stock, code=None):
+def card(cfg, folder, manifest, name, repo, ours, stock, code=None, seed=None):
     """Write the model card. `ours` and `stock` are the local score summaries of the checkpoint and the base."""
     import yaml
 
@@ -247,13 +249,15 @@ def card(cfg, folder, manifest, name, repo, ours, stock, code=None):
         by_class[r["license_class"]] = by_class.get(r["license_class"], 0) + 1
     pct = lambda x: f"{100 * x:.1f}%"
     rows = "\n".join(
-        f"| {r['name'].replace('|', '/')} | {r['modality']} | {r['terms']} | {int(r['fit_requests']):,} |"
+        f"| [{r['name'].replace('|', '/')}]({r['publisher_url'] or r['copy_read']['url']}) "
+        f"| {r['modality']} | {r['terms']} | {int(r['fit_requests']):,} |"
         for r in sorted(sources, key=lambda r: (r["modality"], r["name"].lower())))
     low, high = min(exposure.values()), max(exposure.values())
     runs = ", ".join(f"{v:.4f}" for v in sorted(RUNS.values()))
     mean = sum(RUNS.values()) / len(RUNS)
     fence = "```"
-    link = f"; the [code repository]({code}) gives instructions for obtaining each one from its publisher" if code else ""
+    link = f" See the [training pipeline]({code}) for source versions, splits and preparation steps." if code else ""
+    seed_note = f" This checkpoint used seed {seed}." if seed is not None else ""
     text = f"""---
 license: {cfg['release']['license']}
 base_model: {manifest['base']}
@@ -271,9 +275,9 @@ tags:
 
 # {name}
 
-{name} is `{manifest['base']}` fine-tuned for the MMBU biomedical image understanding benchmark, Track {track}. The model, the processor, the tokenizer and the chat template are those of the base: one rank-{fit['rank']} low-rank update is merged into the language layers, the vision tower is bit-identical to the base, and the repository holds no code. Everything the model gained comes from its training data.
+{name} is a fine-tune of `{manifest['base']}` for Track {track} of the [MMBU biomedical image understanding challenge](https://akiranishii.github.io/mmbu-challenge/).{seed_note} It uses the original Qwen architecture, processor, tokenizer and chat template. The vision tower is bit-identical to the base. The language layers include the merged adapter weights.
 
-The name comes from *chrestomathy*, a selection of passages compiled to teach a language: the training set is a selection of labelled images from {receipt['fit_sources']} public datasets, recast into the question forms of the benchmark.
+We turned native class labels, masks and bounding boxes into questions about whole images and marked regions across {len(exposure)} imaging modalities.
 
 **Research use only. This model is not a medical device and must not be used for diagnosis or any clinical decision.**
 
@@ -286,19 +290,18 @@ The name comes from *chrestomathy*, a selection of passages compiled to teach a 
 | Weights | one `model.safetensors`, FP16, sha256 `{manifest['files']['model.safetensors']['sha256']}` |
 | Changed tensors | {manifest['tensors_changed']} of {manifest['tensors_changed'] + manifest['tensors_identical_to_base']}, all in the language layers |
 | Custom code | none (`trust_remote_code` is not needed) |
-| Decoding | greedy; `generation_config.json` sets `do_sample: false` |
+| Decoding | greedy (`do_sample: false`) |
 
 ## Method
 
-- **Data only.** Architecture, loss, processor, prompts at inference and decoding are stock. A rank-{fit['rank']} adapter on the attention and MLP projections of the language layers is trained with the vision tower frozen, then merged.
-- **Exam-shaped supervision from native labels.** Each source dataset's own label (class, box or mask) is turned into a request in one of the benchmark's question forms, in our own wording: {', '.join(f'{FAMILIES[k]} ({v:,})' for k, v in sorted(families.items(), key=lambda kv: -kv[1]))}. Requests are rendered through the organizers' prompts, and the target is one line naming the image followed by the JSON answer.
-- **Both passes.** Every image also yields a metadata request (modality, submodality, body part, medical domain, specimen, stain) in the vocabulary published for the benchmark.
-- **Exposure matched to the target mix.** Each request is repeated between {low:g} and {high:g} times on average by modality, so that the share of training slots per modality follows the modality counts the organizers publish for the private set. Only these aggregate counts are used.
-- **Training.** {receipt['fit_requests']:,} requests on {receipt['fit_images']:,} images, {fit['updates']:,} updates of {fit['batch']} requests, AdamW at {fit['learning_rate']:g} with cosine decay, one seed per released checkpoint.
+- **Fine-tuning.** We trained rank-{fit['rank']} LoRA adapters on the attention and MLP projections of the language layers. One pass over {receipt['fit_requests']:,} requests on {receipt['fit_images']:,} images took {fit['updates']:,} updates with a batch size of {fit['batch']}. We used AdamW with a peak learning rate of {fit['learning_rate']:g} and cosine decay.
+- **Task requests.** We wrote question templates using the source annotations and rendered them with the organizers' prompts. Training included {', '.join(f'{FAMILIES[k]} ({v:,})' for k, v in sorted(families.items(), key=lambda kv: -kv[1]) if k != 'metadata')}.
+- **Metadata.** A further {families['metadata']:,} requests asked for available fields such as modality, submodality, body part, medical domain, specimen and stain.
+- **Sampling.** We repeated requests {low:g} to {high:g} times on average by modality using the aggregate modality counts published by the organizers.
 
 ## Evaluation
 
-Scores on the {ours['n']:,} questions of the public MMBU dev set, both passes, scored locally with exact, alias and IoU matching. This local matcher is stricter than the official judged scoring, so the numbers are not official results.
+These are local selection scores on the {ours['n']:,} questions of the [public MMBU development set](https://huggingface.co/datasets/mmbu/mmbu-public). We used exact and alias matching for text, integer equality for counts and IoU ≥ 0.5 for boxes. The organizers use a separate hidden set and a judge for text and metadata. The table reports no official challenge scores.
 
 | | Stock base | {name} |
 |---|---:|---:|
@@ -310,7 +313,7 @@ Scores on the {ours['n']:,} questions of the public MMBU dev set, both passes, s
 
 ## Use of the public MMBU set
 
-The public dev set was used for evaluation, for choosing between training recipes (which sources, how many repeats) and for choosing the released checkpoints. Four runs of the final recipe were trained; they differ only in the seed and score {runs} on the Track 3 line of the table above (mean {mean:.4f}). The two released checkpoints are the two best runs that passed per-family checks, under a rule written down before the last two runs were scored. The table above is therefore the score of a selected run, and an unselected run is expected near the mean. No public question, answer, metadata record or image is in the training set; copies of public dev images found in source datasets were removed before training. The published aggregate modality counts of the private set were used to weight exposure, as the organizers allow.
+We used the public development set for evaluation, dataset and sampling decisions, and checkpoint selection. Four independent runs of the same recipe scored {runs} on the local Track 3 metric (mean {mean:.4f}). We selected the two highest-scoring runs that passed the checks defined before scoring the last two seeds. These scores are measured on the selection set and may be optimistic. We excluded public development examples from training and removed copies of development images identified in the source data.
 
 ## How to use
 
@@ -335,7 +338,7 @@ The model also runs under vLLM with the stock Qwen3-VL implementation. `MMBU_EVA
 
 ## Training data
 
-{receipt['fit_sources']} public datasets. No dataset or image is redistributed here{link}. Terms are listed as recorded when each source was obtained, in some cases from a hosting copy and not from the original publisher; they are a disclosure and not a statement of rights. By recorded terms: {', '.join(f'{n} {CLASSES[c]}' for c, n in sorted(by_class.items(), key=lambda kv: -kv[1]))}.
+The manifest contains {receipt['fit_sources']} training sources. Some are subsets or separate preparations of the same dataset. The repository contains no training images.{link} Terms below are those recorded at acquisition, sometimes from the hosting copy. Consult the original providers for applicable conditions. The breakdown is {', '.join(f'{n} {CLASSES[c]}' for c, n in sorted(by_class.items(), key=lambda kv: -kv[1]))}.
 
 | Dataset | Modality | Terms as recorded | Training requests |
 |---|---|---|---:|
@@ -345,16 +348,18 @@ No distillation, teacher model or synthetic image was used. Question wordings an
 
 ## Limitations
 
-- Trained and measured on images whose longer side is about 512 pixels; larger inputs are untested.
-- Accuracy is far from clinical use: most questions of the public dev set are answered wrongly, and accuracy differs strongly by modality.
-- Counting is not in the training set; on the public dev set the counting accuracy of the fitted model is at or below that of the base. It varies between runs (65 to 121 of 207 over the four seeds), because a run answers mostly `2` or mostly `3`.
+- We evaluated images up to 512 pixels on the longer side. Larger inputs are untested.
+- Accuracy varies by modality and most development questions receive no task credit.
+- Training included no counting requests. The models tend to answer `2` or `3`. Counting accuracy ranged from 65 to 121 correct answers out of 207 across the four seeds.
 - A box answer is right only when the reply opens with the grounding line (`label: bbox_2d [...]`). A run opens some box replies with a caption line instead: 10 to 83 of the 219 public box questions over the four seeds.
 - Labels outside the vocabularies of the training sources are rarely produced.
 
 ## License
 
-The fine-tuned weights are released under the {LICENSE_NAME}, because several training sources allow non-commercial use only or require share-alike. They are derived from `{manifest['base']}`, © Alibaba Cloud, released under the Apache License 2.0, whose terms continue to apply to the base model.
+© 2026 Aliaksei Kaliutau. The fine-tuned weights are released under the [{LICENSE_NAME}](LICENSE). The original `{manifest['base']}` weights from Alibaba Cloud remain subject to the [Apache License 2.0](LICENSE-QWEN). Changes include the merged language adapters and greedy generation defaults. Source datasets retain their own terms.
 """
+    for filename in LICENSE_FILES:
+        shutil.copyfile(ROOT / filename, folder / filename)
     (folder / "README.md").write_text(text)
     return {"folder": str(folder), "name": name, "track": track, "sources": len(sources),
             "local_track3": round(ours["local_track3"], 5), "local_track2": round(value, 5), "bytes": len(text.encode())}
@@ -376,8 +381,8 @@ def checked(folder):
     import yaml
 
     files = {p.name: p for p in Path(folder).iterdir()}
-    if any(p.is_dir() for p in files.values()):
-        raise ValueError("The release folder holds a directory")
+    if any(p.is_symlink() or not p.is_file() for p in files.values()):
+        raise ValueError("Only regular files may be uploaded")
     if any(p.suffix in LEGACY or p.suffix == ".py" for p in files.values()):
         raise ValueError("The folder holds a legacy weight file or code")
     if not any(p.suffix == ".safetensors" for p in files.values()) or any(n not in files for n in ROOT_FILES):
@@ -413,8 +418,11 @@ def verify(api, repo, commit, local):
         raise ValueError(f"Remote and local file lists differ: {sorted(set(remote) ^ set(local))}")
     for name, record in local.items():
         entry = remote[name]
-        stored = entry.lfs.sha256 if entry.lfs else None  # large files carry their sha256; small ones a size
-        if entry.size != record["bytes"] or (stored and stored != record["sha256"]):
+        if entry.lfs:
+            stored = entry.lfs.sha256
+        else:
+            stored = sha(api.hf_hub_download(repo_id=repo, filename=name, revision=commit))
+        if entry.size != record["bytes"] or stored != record["sha256"]:
             raise ValueError(f"{name} differs on the remote")
     result = {"repo": repo, "commit": info.sha, "private": info.private, "gated": info.gated,
               "files": len(remote), "weights_sha256_checked": sorted(n for n, e in remote.items() if e.lfs),
@@ -441,7 +449,10 @@ def upload(cfg, folder, repo, send=False, public=False, commit=None):
     api = HfApi(token=token())
     if send:
         api.create_repo(repo, repo_type="model", private=not public, exist_ok=False)
+        if not public and api.model_info(repo).private is not True:
+            raise ValueError("The new repository is not private. No files were uploaded.")
         done = api.upload_folder(folder_path=folder, repo_id=repo, repo_type="model",
+                                 allow_patterns=list(local),
                                  commit_message=f"MMBU track {settings['track']} release")
         commit = done.oid
     return verify(api, repo, commit, local)

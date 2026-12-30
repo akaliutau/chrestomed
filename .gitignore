@@ -6,3 +6,5 @@ __pycache__/
 .env
 .env.*
 *.skyrun.*.toml
+/submission.txt
+/SUBMISSION.txt

@@ -11,3 +11,5 @@ __pycache__/
 *.pyc
 .env
 .env.*
+/submission.txt
+/SUBMISSION.txt

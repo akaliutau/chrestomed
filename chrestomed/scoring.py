@@ -2,7 +2,7 @@
 
 Text answers match after case and punctuation folding, against the reference or one of its listed
 equivalent label names; counts must be equal integers; a box matches at IoU 0.5 or more. The
-challenge grades text answers with a judge model, so these scores are a local lower-bound proxy.
+challenge grades text answers with a judge model, so these scores are a local proxy.
 """
 from __future__ import annotations
 
