@@ -11,8 +11,9 @@
 **Designing the dataset to train a 2B vision-language model for the MMBU Challenge**
 
 ChrestoMed adapts [Qwen3-VL-2B-Instruct][base] to biomedical imaging.
-We turn labels, boxes and masks from curated [43 public sources](docs/DATA.md)
-into questions that follow [MMBU][mmbu]’s format and vocabulary. Seem more details below about the method; full analysis is in our complimentary paper (TBA).
+We turn labels, boxes and masks from [43 public sources](docs/DATA.md)
+into questions that follow [MMBU][mmbu]’s format and vocabulary.
+See the [method](#method) and [3D map](#answer-coverage) below. The full paper is forthcoming.
 
 **[Track 2 model][card459]** · **[Track 3 model][card470]** · [Try an image](docs/REPRODUCE.md#try-an-image) · [Reproduce the results](docs/REPRODUCE.md)
 
@@ -38,10 +39,22 @@ modality mix. We trained rank-16 LoRA adapters on the language layers for one pa
 with the vision encoder frozen. Both checkpoints retain Qwen’s architecture, processor
 and chat template.
 
-**Answer coverage.** On 2,681 classification questions, accuracy averaged **44%**
-when the reference label or an alias appeared in training and **1%** otherwise.
-This [analysis](docs/REPRODUCE.md#answer-coverage) uses local scoring across all four
-seeds, weighted by imaging modality.
+### Answer coverage
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/space-viewer.png">
+    <img src="docs/space-viewer.gif" width="528" alt="Rotating 3D point cloud of training images and MMBU development questions">
+  </picture>
+</p>
+
+**3D UMAP of image features from the frozen vision encoder.** Nearby points often represent
+similar images. Gaps between clusters have no fixed scale. **Grey points** show 13,853 of
+the 41,558 training images. Each circle marks one of 3,107 MMBU questions at its image’s
+position. **Blue** marks 1,470 questions whose reference label or an alias appeared in
+fine-tuning, **orange** marks 1,211 with unseen labels, and **hollow circles** mark 426
+counting or detection questions. Across four runs, [local classification accuracy](docs/REPRODUCE.md#answer-coverage)
+weighted by imaging modality averaged **44%** for blue and **1%** for orange.
 
 [Data sources](docs/DATA.md) · [Training manifest](data/panel/records.jsonl.gz) · [Configuration](configs/chrestomed-vl-2b.json) · [Train a model](docs/REPRODUCE.md#train-and-verify-a-checkpoint)
 

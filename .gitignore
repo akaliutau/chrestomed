@@ -1,5 +1,6 @@
 work/
 outputs/
+paper/
 runs/
 __pycache__/
 *.egg-info/
