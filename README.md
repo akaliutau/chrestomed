@@ -11,8 +11,8 @@
 **Designing the dataset to train a 2B vision-language model for the MMBU Challenge**
 
 ChrestoMed adapts [Qwen3-VL-2B-Instruct][base] to biomedical imaging.
-We turn labels, boxes and masks from [43 public sources](docs/DATA.md)
-into questions that follow [MMBU][mmbu]’s format and vocabulary.
+We turn labels, boxes and masks from curated [43 public sources](docs/DATA.md)
+into questions that follow [MMBU][mmbu]’s format and vocabulary. Seem more details below about the method; full analysis is in our complimentary paper (TBA).
 
 **[Track 2 model][card459]** · **[Track 3 model][card470]** · [Try an image](docs/REPRODUCE.md#try-an-image) · [Reproduce the results](docs/REPRODUCE.md)
 
