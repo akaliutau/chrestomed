@@ -1,6 +1,6 @@
 # ChrestoMed
 
-![arXiv paper (TBA)](https://img.shields.io/badge/arXiv-TBA-B31B1B?logo=arxiv&logoColor=white)
+![arXiv paper](https://img.shields.io/badge/arXiv-2612.47743-B31B1B?logo=arxiv&logoColor=white)
 [![MMBU Tracks 2 and 3](https://img.shields.io/badge/MMBU-Tracks_2_%26_3-115FB6)][mmbu]
 [![Qwen3-VL-2B-Instruct](https://img.shields.io/badge/Qwen3--VL-2B_Instruct-635BCA?logo=huggingface&logoColor=white)][base]
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](docs/REPRODUCE.md#local-setup)
@@ -13,7 +13,9 @@
 ChrestoMed adapts [Qwen3-VL-2B-Instruct][base] to biomedical imaging.
 We turn labels, boxes and masks from [43 public sources](docs/DATA.md)
 into questions that follow [MMBU][mmbu]’s format and vocabulary.
-See the [method](#method) and [3D map](#answer-coverage) below. The full paper is forthcoming.
+See the [method](#method) and [3D map](#answer-coverage) below. The full paper is [here](https://arxiv.org/abs/2612.47743).
+
+Check out the models' card at HF:
 
 **[Track 2 model][card459]** · **[Track 3 model][card470]** · [Try an image](docs/REPRODUCE.md#try-an-image) · [Reproduce the results](docs/REPRODUCE.md)
 
@@ -49,12 +51,21 @@ and chat template.
 </p>
 
 **3D UMAP of image features from the frozen vision encoder.** Nearby points often represent
-similar images. Gaps between clusters have no fixed scale. **Grey points** show 13,853 of
-the 41,558 training images. Each circle marks one of 3,107 MMBU questions at its image’s
-position. **Blue** marks 1,470 questions whose reference label or an alias appeared in
+similar images. Gaps between clusters have no fixed scale. 
+
+Legend:
+
+**Grey points** show 13,853 of the 41,558 training images. Each circle marks one of 3,107 MMBU questions at its image’s
+position. 
+
+**Blue** marks 1,470 questions whose reference label or an alias appeared in
 fine-tuning, **orange** marks 1,211 with unseen labels, and **hollow circles** mark 426
-counting or detection questions. Across four runs, [local classification accuracy](docs/REPRODUCE.md#answer-coverage)
+counting or detection questions. 
+
+Across four runs, [local classification accuracy](docs/REPRODUCE.md#answer-coverage)
 weighted by imaging modality averaged **44%** for blue and **1%** for orange.
+
+See the technical details below:
 
 [Data sources](docs/DATA.md) · [Training manifest](data/panel/records.jsonl.gz) · [Configuration](configs/chrestomed-vl-2b.json) · [Train a model](docs/REPRODUCE.md#train-and-verify-a-checkpoint)
 
